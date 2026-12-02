@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PPT 设计参考库</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6f2;--ink:#242824;--quiet:#5a605b;--line:#d3d6cd;--accent:#315b48}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}main{max-width:1480px;margin:auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,76px) 52px}
+header,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{align-items:end;flex-wrap:wrap;margin:0 0 22px}h1{font-size:clamp(30px,4.8vw,64px);line-height:1.12;letter-spacing:-.06em;font-weight:700;margin:0}
+input,button,a{font:inherit}input{width:min(100%,340px);padding:10px 13px;color:var(--ink);background:white;border:1px solid #939990;border-radius:5px}
+nav{display:flex;flex-wrap:wrap;gap:4px 7px;padding:14px 0;border-block:1px solid var(--line)}button{cursor:pointer;color:inherit}
+nav button{background:transparent;border:0;padding:6px 11px;border-radius:4px;font-size:14px}nav button:hover{background:#e7e9e1}nav [aria-pressed="true"]{background:var(--accent);color:white}
+#count{font-size:14px;color:var(--quiet);margin:15px 0}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:27px 20px}
+.card{color:inherit;text-decoration:none;min-width:0}.thumb{background:#edece7;border:1px solid var(--line);aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.card:hover .thumb,.card:focus-visible .thumb{border-color:var(--accent);outline:1px solid var(--accent)}.meta{font-size:12px;color:var(--quiet);margin:10px 0 3px;gap:8px}.ref{font:12px/1.4 ui-monospace,monospace}.card h2{font-size:18px;line-height:1.45;margin:0 0 4px}.card p{font-size:14px;color:#505650;margin:0}
+[hidden]{display:none!important}dialog{width:min(1140px,96vw);max-height:95dvh;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:6px;color:var(--ink)}dialog::backdrop{background:#131916cc}
+.row{margin-bottom:10px;flex-wrap:wrap}.row strong{font-size:17px}.actions{display:flex;gap:12px;align-items:center}.actions a,.actions button{font-size:14px;white-space:nowrap;color:var(--accent)}.actions button{border:1px solid var(--line);border-radius:3px;background:white;padding:3px 10px}.stage{width:100%;margin:auto;overflow:hidden;position:relative;background:white}.stage iframe{display:block;border:0;transform-origin:top left;position:absolute;inset:0}.caption{margin:9px 0 0;color:var(--quiet);font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:650px){header{align-items:stretch;flex-direction:column}input{width:100%}.actions{gap:8px}main{padding-top:30px}}
+</style></head><body><main>
+<header><h1>PPT 设计参考库</h1><input id="search" type="search" aria-label="搜索参考页" placeholder="搜索场景、版式或页码" autocomplete="off"></header>
+<nav aria-label="适用场景"><button type="button" value="" aria-pressed="true">全部</button>
+<button type="button" value="封面开场" aria-pressed="false">封面开场</button>
+<button type="button" value="章节过渡" aria-pressed="false">章节过渡</button>
+<button type="button" value="目录与概览" aria-pressed="false">目录与概览</button>
+<button type="button" value="并列比较" aria-pressed="false">并列比较</button>
+<button type="button" value="概念与关系" aria-pressed="false">概念与关系</button>
+<button type="button" value="流程与时间线" aria-pressed="false">流程与时间线</button>
+<button type="button" value="案例图文" aria-pressed="false">案例图文</button>
+<button type="button" value="数据与证据" aria-pressed="false">数据与证据</button>
+<button type="button" value="人物团队" aria-pressed="false">人物团队</button>
+<button type="button" value="观点与收尾" aria-pressed="false">观点与收尾</button></nav><p id="count" role="status" aria-live="polite">83 条参考</p>
+<div id="grid"><a class="card" href="assets/deck-specimens/02-black-big-number-stage.html" data-id="S02" data-width="1200" data-height="750" data-scenes="封面开场、数据与证据" data-search="s02 02-black-big-number-stage 黑底巨型数字 封面开场、数据与证据 发布会 性能 对比 一个数字占据舞台，上一代的数值放在下方作对照。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/02-black-big-number-stage.jpg" alt=""></div>
+<div class="meta"><span>封面开场、数据与证据</span><span class="ref">S02</span></div>
+<h2>黑底巨型数字</h2><p>一个数字占据舞台，上一代的数值放在下方作对照。</p></a>
+<a class="card" href="assets/deck-specimens/layout-01.html" data-id="P01" data-width="1280" data-height="720" data-scenes="封面开场" data-search="p01 layout-01 左对齐汇报封面 封面开场 汇报 标题 副标题 署名 主标题、副标题和汇报人沿左边排列，适合正式汇报。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-01.jpg" alt=""></div>
+<div class="meta"><span>封面开场</span><span class="ref">P01</span></div>
+<h2>左对齐汇报封面</h2><p>主标题、副标题和汇报人沿左边排列，适合正式汇报。</p></a>
+<a class="card" href="assets/deck-specimens/03-mono-brand-type-hero.html" data-id="S03" data-width="1200" data-height="750" data-scenes="封面开场、数据与证据" data-search="s03 03-mono-brand-type-hero 单色品牌海报 封面开场、数据与证据 品牌 年度成绩 唱片 用短句和品牌色建立识别，把年度销量压在同一画面。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/03-mono-brand-type-hero.jpg" alt=""></div>
+<div class="meta"><span>封面开场、数据与证据</span><span class="ref">S03</span></div>
+<h2>单色品牌海报</h2><p>用短句和品牌色建立识别，把年度销量压在同一画面。</p></a>
+<a class="card" href="assets/deck-specimens/layout-02.html" data-id="P02" data-width="1280" data-height="720" data-scenes="封面开场、观点与收尾" data-search="p02 layout-02 居中三级标题 封面开场、观点与收尾 扉页 署名 居中 居中放置主副标题，署名另放在下方。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-02.jpg" alt=""></div>
+<div class="meta"><span>封面开场、观点与收尾</span><span class="ref">P02</span></div>
+<h2>居中三级标题</h2><p>居中放置主副标题，署名另放在下方。</p></a>
+<a class="card" href="assets/deck-specimens/08-y2k-inflated-wrapped.html" data-id="S08" data-width="1200" data-height="750" data-scenes="封面开场、数据与证据" data-search="s08 08-y2k-inflated-wrapped y2k 年度回顾 封面开场、数据与证据 个人年报 里程 大字 用大号里程数字和人像位置做年度回顾，次要记录贴近主数字。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/08-y2k-inflated-wrapped.jpg" alt=""></div>
+<div class="meta"><span>封面开场、数据与证据</span><span class="ref">S08</span></div>
+<h2>Y2K 年度回顾</h2><p>用大号里程数字和人像位置做年度回顾，次要记录贴近主数字。</p></a>
+<a class="card" href="assets/deck-specimens/layout-03.html" data-id="P03" data-width="1280" data-height="720" data-scenes="封面开场、章节过渡" data-search="p03 layout-03 横线引入标题 封面开场、章节过渡 章节标题 横线 两道细线从左方引向上下两级标题，适合短标题。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-03.jpg" alt=""></div>
+<div class="meta"><span>封面开场、章节过渡</span><span class="ref">P03</span></div>
+<h2>横线引入标题</h2><p>两道细线从左方引向上下两级标题，适合短标题。</p></a>
+<a class="card" href="assets/deck-specimens/layout-04.html" data-id="P04" data-width="1280" data-height="720" data-scenes="封面开场、章节过渡" data-search="p04 layout-04 右对齐留白封面 封面开场、章节过渡 右对齐 极简 将标题、副标题、署名集中在右边，左边保留大片空白。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-04.jpg" alt=""></div>
+<div class="meta"><span>封面开场、章节过渡</span><span class="ref">P04</span></div>
+<h2>右对齐留白封面</h2><p>将标题、副标题、署名集中在右边，左边保留大片空白。</p></a>
+<a class="card" href="assets/deck-specimens/layout-05.html" data-id="P05" data-width="1280" data-height="720" data-scenes="封面开场、章节过渡" data-search="p05 layout-05 弧边色面的左标题 封面开场、章节过渡 扉页 色面 把标题放进大色面左侧，下方以斜向弧边收住画面。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-05.jpg" alt=""></div>
+<div class="meta"><span>封面开场、章节过渡</span><span class="ref">P05</span></div>
+<h2>弧边色面的左标题</h2><p>把标题放进大色面左侧，下方以斜向弧边收住画面。</p></a>
+<a class="card" href="assets/deck-specimens/layout-06.html" data-id="P06" data-width="1280" data-height="720" data-scenes="封面开场、章节过渡" data-search="p06 layout-06 圆心标题 封面开场、章节过渡 圆形 主题 把主副标题收在单个大圆内，适合字数较少的主题。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-06.jpg" alt=""></div>
+<div class="meta"><span>封面开场、章节过渡</span><span class="ref">P06</span></div>
+<h2>圆心标题</h2><p>把主副标题收在单个大圆内，适合字数较少的主题。</p></a>
+<a class="card" href="assets/deck-specimens/layout-07.html" data-id="P07" data-width="1280" data-height="720" data-scenes="封面开场" data-search="p07 layout-07 带标识位的品牌封面 封面开场 品牌 标识 logo 顶部预留标识和细线，主标题放在下方的大色面内。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-07.jpg" alt=""></div>
+<div class="meta"><span>封面开场</span><span class="ref">P07</span></div>
+<h2>带标识位的品牌封面</h2><p>顶部预留标识和细线，主标题放在下方的大色面内。</p></a>
+<a class="card" href="assets/deck-specimens/layout-08.html" data-id="P08" data-width="1280" data-height="720" data-scenes="封面开场" data-search="p08 layout-08 通栏色面与底部署名 封面开场 署名 汇报 主体色面承载主副标题，底部单独给汇报人。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-08.jpg" alt=""></div>
+<div class="meta"><span>封面开场</span><span class="ref">P08</span></div>
+<h2>通栏色面与底部署名</h2><p>主体色面承载主副标题，底部单独给汇报人。</p></a>
+<a class="card" href="assets/deck-specimens/layout-09.html" data-id="P09" data-width="1280" data-height="720" data-scenes="封面开场、案例图文" data-search="p09 layout-09 标题与右侧竖图 封面开场、案例图文 产品图 样机 竖幅 左边放标题，右边的竖图跨过横向色带，适合产品或人物主图。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-09.jpg" alt=""></div>
+<div class="meta"><span>封面开场、案例图文</span><span class="ref">P09</span></div>
+<h2>标题与右侧竖图</h2><p>左边放标题，右边的竖图跨过横向色带，适合产品或人物主图。</p></a>
+<a class="card" href="assets/deck-specimens/layout-10.html" data-id="P10" data-width="1280" data-height="720" data-scenes="封面开场、案例图文" data-search="p10 layout-10 左半幅主图与右标题 封面开场、案例图文 半幅图 主视觉 左侧占半页，右侧依次放主副标题和署名。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-10.jpg" alt=""></div>
+<div class="meta"><span>封面开场、案例图文</span><span class="ref">P10</span></div>
+<h2>左半幅主图与右标题</h2><p>左侧占半页，右侧依次放主副标题和署名。</p></a>
+<a class="card" href="assets/deck-specimens/layout-11.html" data-id="P11" data-width="1280" data-height="720" data-scenes="章节过渡、封面开场" data-search="p11 layout-11 箭头色面章节页 章节过渡、封面开场 方向 切换 朝右的色面包住标题，自然引向后续章节。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-11.jpg" alt=""></div>
+<div class="meta"><span>章节过渡、封面开场</span><span class="ref">P11</span></div>
+<h2>箭头色面章节页</h2><p>朝右的色面包住标题，自然引向后续章节。</p></a>
+<a class="card" href="assets/deck-specimens/layout-21.html" data-id="P21" data-width="1280" data-height="720" data-scenes="章节过渡、观点与收尾" data-search="p21 layout-21 中心方块与题注 章节过渡、观点与收尾 图标 单个符号 中央方形主视觉配一句短标题，适合引出话题。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-21.jpg" alt=""></div>
+<div class="meta"><span>章节过渡、观点与收尾</span><span class="ref">P21</span></div>
+<h2>中心方块与题注</h2><p>中央方形主视觉配一句短标题，适合引出话题。</p></a>
+<a class="card" href="assets/deck-specimens/layout-22.html" data-id="P22" data-width="1280" data-height="720" data-scenes="章节过渡、封面开场" data-search="p22 layout-22 圆形章节扉页 章节过渡、封面开场 圆形 居中 大圆内只容纳两级标题，周围留空。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-22.jpg" alt=""></div>
+<div class="meta"><span>章节过渡、封面开场</span><span class="ref">P22</span></div>
+<h2>圆形章节扉页</h2><p>大圆内只容纳两级标题，周围留空。</p></a>
+<a class="card" href="assets/deck-specimens/layout-23.html" data-id="P23" data-width="1280" data-height="720" data-scenes="章节过渡、封面开场" data-search="p23 layout-23 斜向色带过渡 章节过渡、封面开场 斜线 动势 用平行斜带分出标题区，引入新章节。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-23.jpg" alt=""></div>
+<div class="meta"><span>章节过渡、封面开场</span><span class="ref">P23</span></div>
+<h2>斜向色带过渡</h2><p>用平行斜带分出标题区，引入新章节。</p></a>
+<a class="card" href="assets/deck-specimens/layout-25.html" data-id="P25" data-width="1280" data-height="720" data-scenes="章节过渡、概念与关系" data-search="p25 layout-25 六边形主题标记 章节过渡、概念与关系 单个概念 徽标 把图标和概念名收进居中的六边形。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-25.jpg" alt=""></div>
+<div class="meta"><span>章节过渡、概念与关系</span><span class="ref">P25</span></div>
+<h2>六边形主题标记</h2><p>把图标和概念名收进居中的六边形。</p></a>
+<a class="card" href="assets/deck-specimens/layout-26.html" data-id="P26" data-width="1280" data-height="720" data-scenes="章节过渡、观点与收尾" data-search="p26 layout-26 图标与两级短句 章节过渡、观点与收尾 横排 定义 一句话 一个图标配右侧两行文字，适合引出一句定义。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-26.jpg" alt=""></div>
+<div class="meta"><span>章节过渡、观点与收尾</span><span class="ref">P26</span></div>
+<h2>图标与两级短句</h2><p>一个图标配右侧两行文字，适合引出一句定义。</p></a>
+<a class="card" href="assets/deck-specimens/layout-13.html" data-id="P13" data-width="1280" data-height="720" data-scenes="目录与概览、并列比较" data-search="p13 layout-13 四个圆形图标 目录与概览、并列比较 目录 四项 图标 上方一个总标题，下方四个圆形图标各配两行标签。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-13.jpg" alt=""></div>
+<div class="meta"><span>目录与概览、并列比较</span><span class="ref">P13</span></div>
+<h2>四个圆形图标</h2><p>上方一个总标题，下方四个圆形图标各配两行标签。</p></a>
+<a class="card" href="assets/deck-specimens/layout-14.html" data-id="P14" data-width="1280" data-height="720" data-scenes="目录与概览、并列比较" data-search="p14 layout-14 六个圆点总览 目录与概览、并列比较 六项 目录 两行三列 六组短标签按两行三列组织，可用于章节概览。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-14.jpg" alt=""></div>
+<div class="meta"><span>目录与概览、并列比较</span><span class="ref">P14</span></div>
+<h2>六个圆点总览</h2><p>六组短标签按两行三列组织，可用于章节概览。</p></a>
+<a class="card" href="assets/deck-specimens/layout-15.html" data-id="P15" data-width="1280" data-height="720" data-scenes="目录与概览、概念与关系" data-search="p15 layout-15 左大标题与右侧四条 目录与概览、概念与关系 目录 四个要点 清单 左半页定主题，右半页纵排四条短说明。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-15.jpg" alt=""></div>
+<div class="meta"><span>目录与概览、概念与关系</span><span class="ref">P15</span></div>
+<h2>左大标题与右侧四条</h2><p>左半页定主题，右半页纵排四条短说明。</p></a>
+<a class="card" href="assets/deck-specimens/layout-17.html" data-id="P17" data-width="1280" data-height="720" data-scenes="目录与概览、并列比较" data-search="p17 layout-17 两行三列图标清单 目录与概览、并列比较 六个图标 六项 每组三个图标，上下两排共六项，标题统一居中。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-17.jpg" alt=""></div>
+<div class="meta"><span>目录与概览、并列比较</span><span class="ref">P17</span></div>
+<h2>两行三列图标清单</h2><p>每组三个图标，上下两排共六项，标题统一居中。</p></a>
+<a class="card" href="assets/deck-specimens/layout-18.html" data-id="P18" data-width="1280" data-height="720" data-scenes="目录与概览、并列比较" data-search="p18 layout-18 上下两排八项速览 目录与概览、并列比较 八项 摘要 上半页定主题，下方两行各列四项，适合短标签。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-18.jpg" alt=""></div>
+<div class="meta"><span>目录与概览、并列比较</span><span class="ref">P18</span></div>
+<h2>上下两排八项速览</h2><p>上半页定主题，下方两行各列四项，适合短标签。</p></a>
+<a class="card" href="assets/deck-specimens/layout-38.html" data-id="P38" data-width="1280" data-height="720" data-scenes="目录与概览、概念与关系" data-search="p38 layout-38 斜切色面与三项摘要 目录与概览、概念与关系 三个要点 摘要 左侧大色面定主题，右侧三个斜切条目承载摘要。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-38.jpg" alt=""></div>
+<div class="meta"><span>目录与概览、概念与关系</span><span class="ref">P38</span></div>
+<h2>斜切色面与三项摘要</h2><p>左侧大色面定主题，右侧三个斜切条目承载摘要。</p></a>
+<a class="card" href="assets/deck-specimens/16-institutional-swiss.html" data-id="S16" data-width="1200" data-height="750" data-scenes="并列比较、概念与关系" data-search="s16 16-institutional-swiss 瑞士机构极简 并列比较、概念与关系 问题解法 路演 方案 沿同一网格依次说明用户问题和产品解法，用数字补证据。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/16-institutional-swiss.jpg" alt=""></div>
+<div class="meta"><span>并列比较、概念与关系</span><span class="ref">S16</span></div>
+<h2>瑞士机构极简</h2><p>沿同一网格依次说明用户问题和产品解法，用数字补证据。</p></a>
+<a class="card" href="assets/deck-specimens/layout-12.html" data-id="P12" data-width="1280" data-height="720" data-scenes="并列比较、目录与概览" data-search="p12 layout-12 四张竖卡并列 并列比较、目录与概览 四项 四个方案 图卡 四张等宽竖卡各放一组标题与短说明。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-12.jpg" alt=""></div>
+<div class="meta"><span>并列比较、目录与概览</span><span class="ref">P12</span></div>
+<h2>四张竖卡并列</h2><p>四张等宽竖卡各放一组标题与短说明。</p></a>
+<a class="card" href="assets/deck-specimens/18-humanist-rounded-cards.html" data-id="S18" data-width="1200" data-height="750" data-scenes="并列比较、案例图文" data-search="s18 18-humanist-rounded-cards 人文圆角课程卡 并列比较、案例图文 课程目录 活动介绍 圆角 让各门课程共用图文结构，读者可以扫读并比较。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/18-humanist-rounded-cards.jpg" alt=""></div>
+<div class="meta"><span>并列比较、案例图文</span><span class="ref">S18</span></div>
+<h2>人文圆角课程卡</h2><p>让各门课程共用图文结构，读者可以扫读并比较。</p></a>
+<a class="card" href="assets/deck-specimens/layout-24.html" data-id="P24" data-width="1280" data-height="720" data-scenes="并列比较、目录与概览" data-search="p24 layout-24 四列通高分屏 并列比较、目录与概览 四项 四栏 对照 四列均分画面，每列中间放一个图形和两级短标签。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-24.jpg" alt=""></div>
+<div class="meta"><span>并列比较、目录与概览</span><span class="ref">P24</span></div>
+<h2>四列通高分屏</h2><p>四列均分画面，每列中间放一个图形和两级短标签。</p></a>
+<a class="card" href="assets/deck-specimens/layout-27.html" data-id="P27" data-width="1280" data-height="720" data-scenes="并列比较" data-search="p27 layout-27 四项短文对照 并列比较 四点 四象限 两行两列 四个等宽文字区按两行两列摆放，各有小标题。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-27.jpg" alt=""></div>
+<div class="meta"><span>并列比较</span><span class="ref">P27</span></div>
+<h2>四项短文对照</h2><p>四个等宽文字区按两行两列摆放，各有小标题。</p></a>
+<a class="card" href="assets/deck-specimens/layout-28.html" data-id="P28" data-width="1280" data-height="720" data-scenes="并列比较" data-search="p28 layout-28 四列标题与正文 并列比较 四个方案 四栏 较长说明 顶部给共同主题，下方四个等宽纵栏给各项解释。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-28.jpg" alt=""></div>
+<div class="meta"><span>并列比较</span><span class="ref">P28</span></div>
+<h2>四列标题与正文</h2><p>顶部给共同主题，下方四个等宽纵栏给各项解释。</p></a>
+<a class="card" href="assets/deck-specimens/layout-30.html" data-id="P30" data-width="1280" data-height="720" data-scenes="并列比较、目录与概览" data-search="p30 layout-30 八项短文对照 并列比较、目录与概览 八项 两行四列 两行四列均分，每项保留标题和一小段说明。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-30.jpg" alt=""></div>
+<div class="meta"><span>并列比较、目录与概览</span><span class="ref">P30</span></div>
+<h2>八项短文对照</h2><p>两行四列均分，每项保留标题和一小段说明。</p></a>
+<a class="card" href="assets/deck-specimens/layout-32.html" data-id="P32" data-width="1280" data-height="720" data-scenes="并列比较、案例图文" data-search="p32 layout-32 四栏底部说明 并列比较、案例图文 四图 图片说明 比较 画面通高四等分，标题和说明统一压在各栏底部。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-32.jpg" alt=""></div>
+<div class="meta"><span>并列比较、案例图文</span><span class="ref">P32</span></div>
+<h2>四栏底部说明</h2><p>画面通高四等分，标题和说明统一压在各栏底部。</p></a>
+<a class="card" href="assets/deck-specimens/layout-36.html" data-id="P36" data-width="1280" data-height="720" data-scenes="并列比较、目录与概览" data-search="p36 layout-36 三项同级对照 并列比较、目录与概览 三项 三个方向 横向比较 三个图标和短标签排成一行，以斜向边界区分各项。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-36.jpg" alt=""></div>
+<div class="meta"><span>并列比较、目录与概览</span><span class="ref">P36</span></div>
+<h2>三项同级对照</h2><p>三个图标和短标签排成一行，以斜向边界区分各项。</p></a>
+<a class="card" href="assets/deck-specimens/layout-39.html" data-id="P39" data-width="1280" data-height="720" data-scenes="并列比较、概念与关系" data-search="p39 layout-39 七项蜂巢图 并列比较、概念与关系 七项 蜂窝 产品组合 上下交错排七个六边形，适合短名称和图标。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-39.jpg" alt=""></div>
+<div class="meta"><span>并列比较、概念与关系</span><span class="ref">P39</span></div>
+<h2>七项蜂巢图</h2><p>上下交错排七个六边形，适合短名称和图标。</p></a>
+<a class="card" href="assets/deck-specimens/layout-41.html" data-id="P41" data-width="1280" data-height="720" data-scenes="并列比较、人物团队" data-search="p41 layout-41 五个对象横向速览 并列比较、人物团队 五项 五人 产品系列 在共同标题下并排五个对象，每个对象有图标和说明区。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-41.jpg" alt=""></div>
+<div class="meta"><span>并列比较、人物团队</span><span class="ref">P41</span></div>
+<h2>五个对象横向速览</h2><p>在共同标题下并排五个对象，每个对象有图标和说明区。</p></a>
+<a class="card" href="assets/deck-specimens/05-candy-lecture-stage.html" data-id="S05" data-width="1200" data-height="750" data-scenes="概念与关系" data-search="s05 05-candy-lecture-stage 单概念教学舞台 概念与关系 课程 定义 示例 代码 用大字给出一个概念，再用定义和一小段代码解释它。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/05-candy-lecture-stage.jpg" alt=""></div>
+<div class="meta"><span>概念与关系</span><span class="ref">S05</span></div>
+<h2>单概念教学舞台</h2><p>用大字给出一个概念，再用定义和一小段代码解释它。</p></a>
+<a class="card" href="assets/deck-specimens/layout-20.html" data-id="P20" data-width="1280" data-height="720" data-scenes="概念与关系、目录与概览" data-search="p20 layout-20 一个主题与三个分支 概念与关系、目录与概览 总分结构 三个要点 树状图 一个中心主题向下分成三项，每项适合短标签。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-20.jpg" alt=""></div>
+<div class="meta"><span>概念与关系、目录与概览</span><span class="ref">P20</span></div>
+<h2>一个主题与三个分支</h2><p>一个中心主题向下分成三项，每项适合短标签。</p></a>
+<a class="card" href="assets/deck-specimens/13-diagrammatic-minimalism.html" data-id="S13" data-width="1200" data-height="750" data-scenes="概念与关系、案例图文" data-search="s13 13-diagrammatic-minimalism 单图概念图解 概念与关系、案例图文 同心圆 方法论 层级 用一张同心圆母图解释概念层级，配一组案例作对照。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/13-diagrammatic-minimalism.jpg" alt=""></div>
+<div class="meta"><span>概念与关系、案例图文</span><span class="ref">S13</span></div>
+<h2>单图概念图解</h2><p>用一张同心圆母图解释概念层级，配一组案例作对照。</p></a>
+<a class="card" href="assets/deck-specimens/layout-29.html" data-id="P29" data-width="1280" data-height="720" data-scenes="概念与关系" data-search="p29 layout-29 核心与两侧六支点 概念与关系 核心 六个因素 辐射 把主题放在中央，左右各列三个支撑点。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-29.jpg" alt=""></div>
+<div class="meta"><span>概念与关系</span><span class="ref">P29</span></div>
+<h2>核心与两侧六支点</h2><p>把主题放在中央，左右各列三个支撑点。</p></a>
+<a class="card" href="assets/deck-specimens/layout-31.html" data-id="P31" data-width="1280" data-height="720" data-scenes="概念与关系" data-search="p31 layout-31 一个主张带四条注释 概念与关系 四项 弧线 总分 上半页用于主张，沿弧线边缘排出四个注释点。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-31.jpg" alt=""></div>
+<div class="meta"><span>概念与关系</span><span class="ref">P31</span></div>
+<h2>一个主张带四条注释</h2><p>上半页用于主张，沿弧线边缘排出四个注释点。</p></a>
+<a class="card" href="assets/deck-specimens/layout-33.html" data-id="P33" data-width="1280" data-height="720" data-scenes="概念与关系、并列比较" data-search="p33 layout-33 左主题与三段说明 概念与关系、并列比较 总分 三个要点 三段文字 左边固定主题，右边纵排三块标题和正文。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-33.jpg" alt=""></div>
+<div class="meta"><span>概念与关系、并列比较</span><span class="ref">P33</span></div>
+<h2>左主题与三段说明</h2><p>左边固定主题，右边纵排三块标题和正文。</p></a>
+<a class="card" href="assets/deck-specimens/layout-34.html" data-id="P34" data-width="1280" data-height="720" data-scenes="概念与关系" data-search="p34 layout-34 同心圆与六条旁注 概念与关系 同心圆 双侧 六个要素 将六个因素分列圆心两侧，用同心圆连接到主题。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-34.jpg" alt=""></div>
+<div class="meta"><span>概念与关系</span><span class="ref">P34</span></div>
+<h2>同心圆与六条旁注</h2><p>将六个因素分列圆心两侧，用同心圆连接到主题。</p></a>
+<a class="card" href="assets/deck-specimens/layout-37.html" data-id="P37" data-width="1280" data-height="720" data-scenes="概念与关系、流程与时间线" data-search="p37 layout-37 一个策略与三项行动 概念与关系、流程与时间线 总分 三个行动 策略拆解 左边给策略，右边用三个有连线的说明块解释行动。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-37.jpg" alt=""></div>
+<div class="meta"><span>概念与关系、流程与时间线</span><span class="ref">P37</span></div>
+<h2>一个策略与三项行动</h2><p>左边给策略，右边用三个有连线的说明块解释行动。</p></a>
+<a class="card" href="assets/deck-specimens/layout-42.html" data-id="P42" data-width="1280" data-height="720" data-scenes="概念与关系、目录与概览" data-search="p42 layout-42 中心主题与五项分解 概念与关系、目录与概览 五项 分解 清单 左边突出圆心主题，右边沿圆弧展开五条文字。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-42.jpg" alt=""></div>
+<div class="meta"><span>概念与关系、目录与概览</span><span class="ref">P42</span></div>
+<h2>中心主题与五项分解</h2><p>左边突出圆心主题，右边沿圆弧展开五条文字。</p></a>
+<a class="card" href="assets/deck-specimens/12-diagram-isotype.html" data-id="S12" data-width="1200" data-height="750" data-scenes="流程与时间线、概念与关系" data-search="s12 12-diagram-isotype 流程与平台架构 流程与时间线、概念与关系 平台架构 产品流程 旅程 上排串联用户旅程，下排把支撑这些步骤的平台能力分层。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/12-diagram-isotype.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线、概念与关系</span><span class="ref">S12</span></div>
+<h2>流程与平台架构</h2><p>上排串联用户旅程，下排把支撑这些步骤的平台能力分层。</p></a>
+<a class="card" href="assets/deck-specimens/layout-43.html" data-id="P43" data-width="1280" data-height="720" data-scenes="流程与时间线、案例图文" data-search="p43 layout-43 沿曲线展开的事件 流程与时间线、案例图文 事件复盘 里程碑 经历 用上扬曲线串起事件，配节点与注释，适合定性复盘。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-43.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线、案例图文</span><span class="ref">P43</span></div>
+<h2>沿曲线展开的事件</h2><p>用上扬曲线串起事件，配节点与注释，适合定性复盘。</p></a>
+<a class="card" href="assets/deck-specimens/14-narrative-sparkline.html" data-id="S14" data-width="1200" data-height="750" data-scenes="流程与时间线、案例图文" data-search="s14 14-narrative-sparkline 叙事波形 流程与时间线、案例图文 事件 时间轴 起伏 复盘 把带日期的事件放在起伏两侧，串起经历与转折。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/14-narrative-sparkline.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线、案例图文</span><span class="ref">S14</span></div>
+<h2>叙事波形</h2><p>把带日期的事件放在起伏两侧，串起经历与转折。</p></a>
+<a class="card" href="assets/deck-specimens/layout-44.html" data-id="P44" data-width="1280" data-height="720" data-scenes="流程与时间线、目录与概览" data-search="p44 layout-44 弧面上的五个节点 流程与时间线、目录与概览 五阶段 五步 路线 五个短标签沿弧面排列，中央节点得到更高位置。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-44.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线、目录与概览</span><span class="ref">P44</span></div>
+<h2>弧面上的五个节点</h2><p>五个短标签沿弧面排列，中央节点得到更高位置。</p></a>
+<a class="card" href="assets/deck-specimens/layout-45.html" data-id="P45" data-width="1280" data-height="720" data-scenes="流程与时间线" data-search="p45 layout-45 多节点折返时间线 流程与时间线 多阶段 路线图 跨行 连续路径在行间折返，适合较多且说明简短的节点。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-45.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线</span><span class="ref">P45</span></div>
+<h2>多节点折返时间线</h2><p>连续路径在行间折返，适合较多且说明简短的节点。</p></a>
+<a class="card" href="assets/deck-specimens/layout-46.html" data-id="P46" data-width="1280" data-height="720" data-scenes="流程与时间线" data-search="p46 layout-46 六节点水平时间轴 流程与时间线 六阶段 项目进度 里程碑 以一条横轴串起六个节点，注释上下交错分布。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-46.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线</span><span class="ref">P46</span></div>
+<h2>六节点水平时间轴</h2><p>以一条横轴串起六个节点，注释上下交错分布。</p></a>
+<a class="card" href="assets/deck-specimens/layout-47.html" data-id="P47" data-width="1280" data-height="720" data-scenes="流程与时间线" data-search="p47 layout-47 四阶段纵向时间轴 流程与时间线 四阶段项目进度 4阶段 四步 项目排期 里程碑 四个阶段沿竖轴从上往下展开，左右交替放阶段名和说明。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-47.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线</span><span class="ref">P47</span></div>
+<h2>四阶段纵向时间轴</h2><p>四个阶段沿竖轴从上往下展开，左右交替放阶段名和说明。</p></a>
+<a class="card" href="assets/deck-specimens/layout-48.html" data-id="P48" data-width="1280" data-height="720" data-scenes="流程与时间线" data-search="p48 layout-48 沿山势递进的四步 流程与时间线 四阶段 爬坡 路线 进阶 背景轮廓向右上方抬升，四个标记解释沿途进展。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-48.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线</span><span class="ref">P48</span></div>
+<h2>沿山势递进的四步</h2><p>背景轮廓向右上方抬升，四个标记解释沿途进展。</p></a>
+<a class="card" href="assets/deck-specimens/layout-49.html" data-id="P49" data-width="1280" data-height="720" data-scenes="流程与时间线" data-search="p49 layout-49 双行八步路线 流程与时间线 八阶段 八步 折返 八个节点分两排，用一条折返线连接，可逐步讲解。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-49.jpg" alt=""></div>
+<div class="meta"><span>流程与时间线</span><span class="ref">P49</span></div>
+<h2>双行八步路线</h2><p>八个节点分两排，用一条折返线连接，可逐步讲解。</p></a>
+<a class="card" href="assets/deck-specimens/07-irreverent-pop.html" data-id="S07" data-width="1200" data-height="750" data-scenes="案例图文、数据与证据" data-search="s07 07-irreverent-pop 弹窗式产品宣讲 案例图文、数据与证据 产品发布 软件 俏皮 借用窗口的外观承载产品主张与内测结果，适合带软件语境的演示。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/07-irreverent-pop.jpg" alt=""></div>
+<div class="meta"><span>案例图文、数据与证据</span><span class="ref">S07</span></div>
+<h2>弹窗式产品宣讲</h2><p>借用窗口的外观承载产品主张与内测结果，适合带软件语境的演示。</p></a>
+<a class="card" href="assets/deck-specimens/layout-16.html" data-id="P16" data-width="1280" data-height="720" data-scenes="案例图文、并列比较" data-search="p16 layout-16 四张横图配图注 案例图文、并列比较 四图 四个案例 产品图 同一水平线排列四张图，每张图配标题和短注。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-16.jpg" alt=""></div>
+<div class="meta"><span>案例图文、并列比较</span><span class="ref">P16</span></div>
+<h2>四张横图配图注</h2><p>同一水平线排列四张图，每张图配标题和短注。</p></a>
+<a class="card" href="assets/deck-specimens/10-dark-hairline-terminal.html" data-id="S10" data-width="1200" data-height="750" data-scenes="案例图文、封面开场" data-search="s10 10-dark-hairline-terminal 暗色终端演示 案例图文、封面开场 命令行 开发工具 产品演示 用真实命令及输出解释一个工具能做什么，旁边留出一句产品说明。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/10-dark-hairline-terminal.jpg" alt=""></div>
+<div class="meta"><span>案例图文、封面开场</span><span class="ref">S10</span></div>
+<h2>暗色终端演示</h2><p>用真实命令及输出解释一个工具能做什么，旁边留出一句产品说明。</p></a>
+<a class="card" href="assets/deck-specimens/layout-19.html" data-id="P19" data-width="1280" data-height="720" data-scenes="案例图文、目录与概览" data-search="p19 layout-19 左侧四条与右大图 案例图文、目录与概览 大图 四个要点 左侧纵列四条要点，右侧整块区域留给图片。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-19.jpg" alt=""></div>
+<div class="meta"><span>案例图文、目录与概览</span><span class="ref">P19</span></div>
+<h2>左侧四条与右大图</h2><p>左侧纵列四条要点，右侧整块区域留给图片。</p></a>
+<a class="card" href="assets/deck-specimens/layout-35.html" data-id="P35" data-width="1280" data-height="720" data-scenes="案例图文、概念与关系" data-search="p35 layout-35 一张案例图与两条发现 案例图文、概念与关系 截图配两条发现 案例截图 一图两点 标题下左侧给截图留出完整空间，右侧两条发现各有小标题和说明。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-35.jpg" alt=""></div>
+<div class="meta"><span>案例图文、概念与关系</span><span class="ref">P35</span></div>
+<h2>一张案例图与两条发现</h2><p>标题下左侧给截图留出完整空间，右侧两条发现各有小标题和说明。</p></a>
+<a class="card" href="assets/deck-specimens/layout-40.html" data-id="P40" data-width="1280" data-height="720" data-scenes="案例图文" data-search="p40 layout-40 左侧两段与右半页主图 案例图文 一图两点 右图 左文 左侧两块说明对齐，右边给一张通高图片。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-40.jpg" alt=""></div>
+<div class="meta"><span>案例图文</span><span class="ref">P40</span></div>
+<h2>左侧两段与右半页主图</h2><p>左侧两块说明对齐，右边给一张通高图片。</p></a>
+<a class="card" href="assets/deck-specimens/layout-60.html" data-id="P60" data-width="1280" data-height="720" data-scenes="案例图文、观点与收尾" data-search="p60 layout-60 叠放在主图上的说明 案例图文、观点与收尾 通幅主图 引言 叠字 右侧大画面占主空间，在左边缘叠一块短文说明。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-60.jpg" alt=""></div>
+<div class="meta"><span>案例图文、观点与收尾</span><span class="ref">P60</span></div>
+<h2>叠放在主图上的说明</h2><p>右侧大画面占主空间，在左边缘叠一块短文说明。</p></a>
+<a class="card" href="assets/deck-specimens/layout-61.html" data-id="P61" data-width="1280" data-height="720" data-scenes="案例图文、目录与概览" data-search="p61 layout-61 多设备样机与四项功能 案例图文、目录与概览 产品截图 样机 四项功能 平台 上方重叠展示不同屏幕，下方四个图标概述产品能力。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-61.jpg" alt=""></div>
+<div class="meta"><span>案例图文、目录与概览</span><span class="ref">P61</span></div>
+<h2>多设备样机与四项功能</h2><p>上方重叠展示不同屏幕，下方四个图标概述产品能力。</p></a>
+<a class="card" href="assets/deck-specimens/layout-62.html" data-id="P62" data-width="1280" data-height="720" data-scenes="案例图文、目录与概览" data-search="p62 layout-62 通幅主图与底部四项 案例图文、目录与概览 图文 四项 横幅 上方留给一张横向主图，底部四点用短标签说明。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-62.jpg" alt=""></div>
+<div class="meta"><span>案例图文、目录与概览</span><span class="ref">P62</span></div>
+<h2>通幅主图与底部四项</h2><p>上方留给一张横向主图，底部四点用短标签说明。</p></a>
+<a class="card" href="assets/deck-specimens/01-neo-swiss-billboard.html" data-id="S01" data-width="1200" data-height="750" data-scenes="数据与证据、封面开场" data-search="s01 01-neo-swiss-billboard 新瑞士大字报 数据与证据、封面开场 主指标 准点率 年度复盘 用一个巨型百分数定调，旁边的小指标补足变化的背景。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/01-neo-swiss-billboard.jpg" alt=""></div>
+<div class="meta"><span>数据与证据、封面开场</span><span class="ref">S01</span></div>
+<h2>新瑞士大字报</h2><p>用一个巨型百分数定调，旁边的小指标补足变化的背景。</p></a>
+<a class="card" href="assets/deck-specimens/09-bento-grid.html" data-id="S09" data-width="1200" data-height="750" data-scenes="数据与证据、并列比较" data-search="s09 09-bento-grid 模块网格年报 数据与证据、并列比较 指标看板 年报 多指标 把异单位指标装入大小不同的格子，用面积标出主次。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/09-bento-grid.jpg" alt=""></div>
+<div class="meta"><span>数据与证据、并列比较</span><span class="ref">S09</span></div>
+<h2>模块网格年报</h2><p>把异单位指标装入大小不同的格子，用面积标出主次。</p></a>
+<a class="card" href="assets/deck-specimens/11-two-font-consulting.html" data-id="S11" data-width="1200" data-height="750" data-scenes="数据与证据、并列比较" data-search="s11 11-two-font-consulting 双字体咨询页 数据与证据、并列比较 咨询报告 关键指标 结论先行 左边给判断与依据，右边并排呈现量化结果。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/11-two-font-consulting.jpg" alt=""></div>
+<div class="meta"><span>数据与证据、并列比较</span><span class="ref">S11</span></div>
+<h2>双字体咨询页</h2><p>左边给判断与依据，右边并排呈现量化结果。</p></a>
+<a class="card" href="assets/deck-specimens/15-assertion-evidence.html" data-id="S15" data-width="1200" data-height="750" data-scenes="数据与证据" data-search="s15 15-assertion-evidence 断言与证据 数据与证据 统计 趋势 折线 数据来源 用一句可核对的结论带出折线，在图上直标起终点和关键年份。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/15-assertion-evidence.jpg" alt=""></div>
+<div class="meta"><span>数据与证据</span><span class="ref">S15</span></div>
+<h2>断言与证据</h2><p>用一句可核对的结论带出折线，在图上直标起终点和关键年份。</p></a>
+<a class="card" href="assets/deck-specimens/19-dense-research-report.html" data-id="S19" data-width="1200" data-height="750" data-scenes="数据与证据、并列比较" data-search="s19 19-dense-research-report 研报密集图表 数据与证据、并列比较 研报 多图 趋势 构成 排名 在同一页并置趋势、构成和排名，让多张图共同支撑一个结论。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/19-dense-research-report.jpg" alt=""></div>
+<div class="meta"><span>数据与证据、并列比较</span><span class="ref">S19</span></div>
+<h2>研报密集图表</h2><p>在同一页并置趋势、构成和排名，让多张图共同支撑一个结论。</p></a>
+<a class="card" href="assets/deck-specimens/layout-50.html" data-id="P50" data-width="1280" data-height="720" data-scenes="人物团队、案例图文" data-search="p50 layout-50 右人像与左简介 人物团队、案例图文 讲师 嘉宾 人物介绍 右边给一张半身像，左边留给姓名、身份和介绍。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-50.jpg" alt=""></div>
+<div class="meta"><span>人物团队、案例图文</span><span class="ref">P50</span></div>
+<h2>右人像与左简介</h2><p>右边给一张半身像，左边留给姓名、身份和介绍。</p></a>
+<a class="card" href="assets/deck-specimens/layout-51.html" data-id="P51" data-width="1280" data-height="720" data-scenes="人物团队、案例图文" data-search="p51 layout-51 左人像与右简介 人物团队、案例图文 讲师 嘉宾 人物介绍 人物靠左，右边放姓名和履历，两区沿斜边衔接。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-51.jpg" alt=""></div>
+<div class="meta"><span>人物团队、案例图文</span><span class="ref">P51</span></div>
+<h2>左人像与右简介</h2><p>人物靠左，右边放姓名和履历，两区沿斜边衔接。</p></a>
+<a class="card" href="assets/deck-specimens/layout-52.html" data-id="P52" data-width="1280" data-height="720" data-scenes="人物团队、封面开场" data-search="p52 layout-52 斜带切分的人物页 人物团队、封面开场 封面 单人 海报 用倾斜分隔线组织左侧简介与右侧人像。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-52.jpg" alt=""></div>
+<div class="meta"><span>人物团队、封面开场</span><span class="ref">P52</span></div>
+<h2>斜带切分的人物页</h2><p>用倾斜分隔线组织左侧简介与右侧人像。</p></a>
+<a class="card" href="assets/deck-specimens/layout-53.html" data-id="P53" data-width="1280" data-height="720" data-scenes="人物团队、案例图文" data-search="p53 layout-53 圆弧裁切人物简介 人物团队、案例图文 人物 单人 讲师 简介 右侧人像嵌入圆弧裁切区域，左侧保留介绍文字。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-53.jpg" alt=""></div>
+<div class="meta"><span>人物团队、案例图文</span><span class="ref">P53</span></div>
+<h2>圆弧裁切人物简介</h2><p>右侧人像嵌入圆弧裁切区域，左侧保留介绍文字。</p></a>
+<a class="card" href="assets/deck-specimens/layout-54.html" data-id="P54" data-width="1280" data-height="720" data-scenes="人物团队、并列比较" data-search="p54 layout-54 五人竖幅阵列 人物团队、并列比较 五人 团队 合伙人 五张窄竖幅人像等宽排列，姓名和职务压在图下部。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-54.jpg" alt=""></div>
+<div class="meta"><span>人物团队、并列比较</span><span class="ref">P54</span></div>
+<h2>五人竖幅阵列</h2><p>五张窄竖幅人像等宽排列，姓名和职务压在图下部。</p></a>
+<a class="card" href="assets/deck-specimens/layout-55.html" data-id="P55" data-width="1280" data-height="720" data-scenes="人物团队、并列比较" data-search="p55 layout-55 五人圆形头像 人物团队、并列比较 五人 团队 头像 五人横排，圆形衬底统一头像，姓名与身份写在下方。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-55.jpg" alt=""></div>
+<div class="meta"><span>人物团队、并列比较</span><span class="ref">P55</span></div>
+<h2>五人圆形头像</h2><p>五人横排，圆形衬底统一头像，姓名与身份写在下方。</p></a>
+<a class="card" href="assets/deck-specimens/layout-56.html" data-id="P56" data-width="1280" data-height="720" data-scenes="人物团队、并列比较" data-search="p56 layout-56 四人独立简介 人物团队、并列比较 四人 团队 讲师 四组人物和短简介等宽排开，每一位都有一小段文字空间。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-56.jpg" alt=""></div>
+<div class="meta"><span>人物团队、并列比较</span><span class="ref">P56</span></div>
+<h2>四人独立简介</h2><p>四组人物和短简介等宽排开，每一位都有一小段文字空间。</p></a>
+<a class="card" href="assets/deck-specimens/layout-57.html" data-id="P57" data-width="1280" data-height="720" data-scenes="人物团队、并列比较" data-search="p57 layout-57 四人图文交错 人物团队、并列比较 四人 团队 人员分工 四组人像与简介分布在两排，图和文交替出现。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-57.jpg" alt=""></div>
+<div class="meta"><span>人物团队、并列比较</span><span class="ref">P57</span></div>
+<h2>四人图文交错</h2><p>四组人像与简介分布在两排，图和文交替出现。</p></a>
+<a class="card" href="assets/deck-specimens/layout-58.html" data-id="P58" data-width="1280" data-height="720" data-scenes="人物团队、观点与收尾" data-search="p58 layout-58 团队合影与下方题注 人物团队、观点与收尾 四人 合影 团队亮相 上方集中排四个人像，沿弧形边缘收住，下方放团队名。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-58.jpg" alt=""></div>
+<div class="meta"><span>人物团队、观点与收尾</span><span class="ref">P58</span></div>
+<h2>团队合影与下方题注</h2><p>上方集中排四个人像，沿弧形边缘收住，下方放团队名。</p></a>
+<a class="card" href="assets/deck-specimens/layout-59.html" data-id="P59" data-width="1280" data-height="720" data-scenes="人物团队、案例图文" data-search="p59 layout-59 横带中的单人简介 人物团队、案例图文 人物 访谈 讲师 中间横色带串起左边文字与右边人像。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-59.jpg" alt=""></div>
+<div class="meta"><span>人物团队、案例图文</span><span class="ref">P59</span></div>
+<h2>横带中的单人简介</h2><p>中间横色带串起左边文字与右边人像。</p></a>
+<a class="card" href="assets/deck-specimens/04-full-bleed-gradient-manifesto.html" data-id="S04" data-width="1200" data-height="750" data-scenes="观点与收尾、封面开场" data-search="s04 04-full-bleed-gradient-manifesto 全幅渐变宣言 观点与收尾、封面开场 宣言 口号 活动 全幅渐变托住一句承诺，小字交代活动时间与场次。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/04-full-bleed-gradient-manifesto.jpg" alt=""></div>
+<div class="meta"><span>观点与收尾、封面开场</span><span class="ref">S04</span></div>
+<h2>全幅渐变宣言</h2><p>全幅渐变托住一句承诺，小字交代活动时间与场次。</p></a>
+<a class="card" href="assets/deck-specimens/layout-63.html" data-id="P63" data-width="1280" data-height="720" data-scenes="观点与收尾" data-search="p63 layout-63 致谢收尾 观点与收尾 结尾 致谢 谢谢 横色带上叠放居中致谢牌，用于最后一页。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/layout-63.jpg" alt=""></div>
+<div class="meta"><span>观点与收尾</span><span class="ref">P63</span></div>
+<h2>致谢收尾</h2><p>横色带上叠放居中致谢牌，用于最后一页。</p></a>
+<a class="card" href="assets/deck-specimens/06-playful-collins-editorial.html" data-id="S06" data-width="1200" data-height="750" data-scenes="观点与收尾、案例图文" data-search="s06 06-playful-collins-editorial 手绘批注提案 观点与收尾、案例图文 提案 观点 批注 从一句主张切入，手写感批注和一条事实把抽象判断拉回现场。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/06-playful-collins-editorial.jpg" alt=""></div>
+<div class="meta"><span>观点与收尾、案例图文</span><span class="ref">S06</span></div>
+<h2>手绘批注提案</h2><p>从一句主张切入，手写感批注和一条事实把抽象判断拉回现场。</p></a>
+<a class="card" href="assets/deck-specimens/17-editorial-longform.html" data-id="S17" data-width="1200" data-height="750" data-scenes="观点与收尾、案例图文" data-search="s17 17-editorial-longform 杂志长文排版 观点与收尾、案例图文 年度信 报告 长文 让长文保持连续阅读，用大标题、署名和栏宽建立层次。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/17-editorial-longform.jpg" alt=""></div>
+<div class="meta"><span>观点与收尾、案例图文</span><span class="ref">S17</span></div>
+<h2>杂志长文排版</h2><p>让长文保持连续阅读，用大标题、署名和栏宽建立层次。</p></a>
+<a class="card" href="assets/deck-specimens/20-all-text-manifesto.html" data-id="S20" data-width="1200" data-height="750" data-scenes="观点与收尾、章节过渡" data-search="s20 20-all-text-manifesto 纯文字宣言 观点与收尾、章节过渡 备忘录 金句 理念 只用文字的尺度、断行和留白突出一句核心主张。">
+<div class="thumb"><img loading="lazy" decoding="async" src="assets/deck-specimens/20-all-text-manifesto.jpg" alt=""></div>
+<div class="meta"><span>观点与收尾、章节过渡</span><span class="ref">S20</span></div>
+<h2>纯文字宣言</h2><p>只用文字的尺度、断行和留白突出一句核心主张。</p></a></div><p id="empty" hidden>没有找到匹配的参考。可以换一个关键词或选择「全部」。</p>
+<dialog id="preview" aria-labelledby="preview-title"><div class="row"><strong id="preview-title"></strong><div class="actions"><a id="source">打开单页 HTML</a><a id="image">查看大图</a><button id="close" type="button">关闭</button></div></div><div class="stage"><iframe title="参考页预览"></iframe></div><p class="caption"></p></dialog></main>
+<script>
+const byId=id=>document.getElementById(id);
+const grid=byId('grid'), cards=Array.from(grid.children), buttons=Array.from(document.querySelectorAll('nav button'));
+const dialog=byId('preview'), frame=dialog.querySelector('iframe'), stage=dialog.querySelector('.stage');
+let scene='', active=null;
+function filter(){
+  const words=byId('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let count=0;
+  for(const card of cards){
+    const found=(!scene || card.dataset.scenes.split('、').includes(scene)) && words.every(w=>card.dataset.search.includes(w));
+    card.hidden=!found;
+    if(found) count++;
+  }
+  byId('count').textContent=count+' 条参考';
+  byId('empty').hidden=count!==0;
+}
+byId('search').addEventListener('input',filter);
+for(const button of buttons) button.addEventListener('click',()=>{
+  scene=button.value;
+  for(const other of buttons) other.setAttribute('aria-pressed',String(other===button));
+  filter();
+});
+function fit(){
+  if(!dialog.open || !active) return;
+  const w=Number(active.dataset.width),h=Number(active.dataset.height);
+  const size=Math.min(dialog.clientWidth-30,(window.innerHeight*.86-95)*w/h);
+  stage.style.width=Math.max(1,size)+'px';stage.style.aspectRatio=w+'/'+h;
+  frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform='scale('+stage.clientWidth/w+')';
+}
+grid.addEventListener('click',event=>{
+  const card=event.target.closest('.card');
+  if(!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+  event.preventDefault();active=card;
+  byId('preview-title').textContent=card.querySelector('h2').textContent+' · '+card.dataset.id;
+  byId('source').href=card.href;byId('image').href=card.querySelector('img').src;
+  dialog.querySelector('.caption').textContent=card.querySelector('p').textContent;
+  frame.src=card.href;dialog.showModal();fit();
+});
+window.addEventListener('resize',fit);
+byId('close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();}});
+dialog.addEventListener('close',()=>{frame.removeAttribute('src');active?.focus();active=null;});
+</script></body></html>

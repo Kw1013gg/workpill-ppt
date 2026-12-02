@@ -1,0 +1,4 @@
+interface:
+  display_name: "Workpill PPT"
+  short_description: "设计中文可编辑演示，先看三组真实代表页，选定后制作全稿并在面板里预览下载"
+  default_prompt: "用 $workpill-ppt 根据我的材料做演示，先展示三组代表页，等我选定再制作全稿。"

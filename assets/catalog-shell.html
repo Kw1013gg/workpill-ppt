@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PPT 设计参考库</title>
+<style>
+:root{color-scheme:light;--paper:#f7f6f2;--ink:#242824;--quiet:#5a605b;--line:#d3d6cd;--accent:#315b48}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif}main{max-width:1480px;margin:auto;padding:clamp(24px,5vw,72px) clamp(18px,5vw,76px) 52px}
+header,.row,.meta{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{align-items:end;flex-wrap:wrap;margin:0 0 22px}h1{font-size:clamp(30px,4.8vw,64px);line-height:1.12;letter-spacing:-.06em;font-weight:700;margin:0}
+input,button,a{font:inherit}input{width:min(100%,340px);padding:10px 13px;color:var(--ink);background:white;border:1px solid #939990;border-radius:5px}
+nav{display:flex;flex-wrap:wrap;gap:4px 7px;padding:14px 0;border-block:1px solid var(--line)}button{cursor:pointer;color:inherit}
+nav button{background:transparent;border:0;padding:6px 11px;border-radius:4px;font-size:14px}nav button:hover{background:#e7e9e1}nav [aria-pressed="true"]{background:var(--accent);color:white}
+#count{font-size:14px;color:var(--quiet);margin:15px 0}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:27px 20px}
+.card{color:inherit;text-decoration:none;min-width:0}.thumb{background:#edece7;border:1px solid var(--line);aspect-ratio:16/10;display:grid;place-items:center;overflow:hidden}.thumb img{width:100%;height:100%;object-fit:contain;display:block}
+.card:hover .thumb,.card:focus-visible .thumb{border-color:var(--accent);outline:1px solid var(--accent)}.meta{font-size:12px;color:var(--quiet);margin:10px 0 3px;gap:8px}.ref{font:12px/1.4 ui-monospace,monospace}.card h2{font-size:18px;line-height:1.45;margin:0 0 4px}.card p{font-size:14px;color:#505650;margin:0}
+[hidden]{display:none!important}dialog{width:min(1140px,96vw);max-height:95dvh;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:6px;color:var(--ink)}dialog::backdrop{background:#131916cc}
+.row{margin-bottom:10px;flex-wrap:wrap}.row strong{font-size:17px}.actions{display:flex;gap:12px;align-items:center}.actions a,.actions button{font-size:14px;white-space:nowrap;color:var(--accent)}.actions button{border:1px solid var(--line);border-radius:3px;background:white;padding:3px 10px}.stage{width:100%;margin:auto;overflow:hidden;position:relative;background:white}.stage iframe{display:block;border:0;transform-origin:top left;position:absolute;inset:0}.caption{margin:9px 0 0;color:var(--quiet);font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:650px){header{align-items:stretch;flex-direction:column}input{width:100%}.actions{gap:8px}main{padding-top:30px}}
+</style></head><body><main>
+<header><h1>PPT 设计参考库</h1><input id="search" type="search" aria-label="搜索参考页" placeholder="搜索场景、版式或页码" autocomplete="off"></header>
+<nav aria-label="适用场景">{{FILTERS}}</nav><p id="count" role="status" aria-live="polite">{{COUNT}} 条参考</p>
+<div id="grid">{{CARDS}}</div><p id="empty" hidden>没有找到匹配的参考。可以换一个关键词或选择「全部」。</p>
+<dialog id="preview" aria-labelledby="preview-title"><div class="row"><strong id="preview-title"></strong><div class="actions"><a id="source">打开单页 HTML</a><a id="image">查看大图</a><button id="close" type="button">关闭</button></div></div><div class="stage"><iframe title="参考页预览"></iframe></div><p class="caption"></p></dialog></main>
+<script>
+const byId=id=>document.getElementById(id);
+const grid=byId('grid'), cards=Array.from(grid.children), buttons=Array.from(document.querySelectorAll('nav button'));
+const dialog=byId('preview'), frame=dialog.querySelector('iframe'), stage=dialog.querySelector('.stage');
+let scene='', active=null;
+function filter(){
+  const words=byId('search').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let count=0;
+  for(const card of cards){
+    const found=(!scene || card.dataset.scenes.split('、').includes(scene)) && words.every(w=>card.dataset.search.includes(w));
+    card.hidden=!found;
+    if(found) count++;
+  }
+  byId('count').textContent=count+' 条参考';
+  byId('empty').hidden=count!==0;
+}
+byId('search').addEventListener('input',filter);
+for(const button of buttons) button.addEventListener('click',()=>{
+  scene=button.value;
+  for(const other of buttons) other.setAttribute('aria-pressed',String(other===button));
+  filter();
+});
+function fit(){
+  if(!dialog.open || !active) return;
+  const w=Number(active.dataset.width),h=Number(active.dataset.height);
+  const size=Math.min(dialog.clientWidth-30,(window.innerHeight*.86-95)*w/h);
+  stage.style.width=Math.max(1,size)+'px';stage.style.aspectRatio=w+'/'+h;
+  frame.style.width=w+'px';frame.style.height=h+'px';frame.style.transform='scale('+stage.clientWidth/w+')';
+}
+grid.addEventListener('click',event=>{
+  const card=event.target.closest('.card');
+  if(!card || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || !dialog.showModal) return;
+  event.preventDefault();active=card;
+  byId('preview-title').textContent=card.querySelector('h2').textContent+' · '+card.dataset.id;
+  byId('source').href=card.href;byId('image').href=card.querySelector('img').src;
+  dialog.querySelector('.caption').textContent=card.querySelector('p').textContent;
+  frame.src=card.href;dialog.showModal();fit();
+});
+window.addEventListener('resize',fit);
+byId('close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dialog.close();}});
+dialog.addEventListener('close',()=>{frame.removeAttribute('src');active?.focus();active=null;});
+</script></body></html>

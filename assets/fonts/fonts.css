@@ -1,0 +1,14 @@
+/* Full static files; no local() fallback or synthetic weights. */
+@font-face { font-family: 'Noto Sans SC'; src: url('./NotoSansSC/NotoSansSC-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Noto Sans SC'; src: url('./NotoSansSC/NotoSansSC-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Noto Serif SC'; src: url('./NotoSerifSC/NotoSerifSC-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Smiley Sans Oblique'; src: url('./SmileySans/SmileySans-Oblique.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Sans SC'; src: url('./SourceHanSansSC/SourceHanSansSC-ExtraLight.otf') format('opentype'); font-weight: 250; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Sans SC'; src: url('./SourceHanSansSC/SourceHanSansSC-Light.otf') format('opentype'); font-weight: 300; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Sans SC'; src: url('./SourceHanSansSC/SourceHanSansSC-Normal.otf') format('opentype'); font-weight: 350; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Sans SC'; src: url('./SourceHanSansSC/SourceHanSansSC-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Sans SC'; src: url('./SourceHanSansSC/SourceHanSansSC-Medium.otf') format('opentype'); font-weight: 500; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Sans SC'; src: url('./SourceHanSansSC/SourceHanSansSC-Bold.otf') format('opentype'); font-weight: 700; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Sans SC'; src: url('./SourceHanSansSC/SourceHanSansSC-Heavy.otf') format('opentype'); font-weight: 900; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Serif SC'; src: url('./SourceHanSerifSC/SourceHanSerifSC-Regular.otf') format('opentype'); font-weight: 400; font-style: normal; font-display: block; }
+@font-face { font-family: 'Source Han Serif SC'; src: url('./SourceHanSerifSC/SourceHanSerifSC-SemiBold.otf') format('opentype'); font-weight: 600; font-style: normal; font-display: block; }

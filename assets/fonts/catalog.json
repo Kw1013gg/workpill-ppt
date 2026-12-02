@@ -1,0 +1,267 @@
+{
+  "faces": [
+    {
+      "family": "Noto Sans SC",
+      "style": "Regular",
+      "weight": 400,
+      "office": "Noto Sans SC",
+      "slot": "regular",
+      "aliases": [
+        "Noto Sans SC",
+        "Noto Sans SC Regular",
+        "NotoSansSC-Regular"
+      ],
+      "file": "NotoSansSC/NotoSansSC-Regular.ttf",
+      "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "sha256": "6672b7360c480a3050a7bd2376ac3abda7328a03f320b5365a3cbdd659927270",
+      "source": "https://raw.githubusercontent.com/google/fonts/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "origin": "fontTools 4.69.1 static instance wght=400, updateFontNames=True",
+      "license": "NotoSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Noto Sans SC",
+      "style": "Bold",
+      "weight": 700,
+      "office": "Noto Sans SC",
+      "slot": "bold",
+      "aliases": [
+        "Noto Sans SC",
+        "Noto Sans SC Bold",
+        "NotoSansSC-Bold"
+      ],
+      "file": "NotoSansSC/NotoSansSC-Bold.ttf",
+      "version": "Version 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603",
+      "sha256": "27ff4f78090910a00f7fc880086485815be32eaff12f7a56b865f8848f847b76",
+      "source": "https://raw.githubusercontent.com/google/fonts/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf",
+      "origin": "fontTools 4.69.1 static instance wght=700, updateFontNames=True",
+      "license": "NotoSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Noto Serif SC",
+      "style": "Bold",
+      "weight": 700,
+      "office": "Noto Serif SC",
+      "slot": "bold",
+      "aliases": [
+        "Noto Serif SC",
+        "Noto Serif SC Bold",
+        "NotoSerifSC-Bold"
+      ],
+      "file": "NotoSerifSC/NotoSerifSC-Bold.ttf",
+      "version": "Version 2.003-H1;hotconv 1.1.1;makeotfexe 2.6.0",
+      "sha256": "7f8e7ae89fc90cb14d3108bbb537a773784f63e7b4426efca8d79d981b749954",
+      "source": "https://raw.githubusercontent.com/google/fonts/3be84ecb1cb6f259e6766badc72d86fcb28f5232/ofl/notoserifsc/NotoSerifSC%5Bwght%5D.ttf",
+      "origin": "fontTools 4.69.1 static instance wght=700, updateFontNames=True",
+      "license": "NotoSerifSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Smiley Sans Oblique",
+      "style": "Oblique",
+      "weight": 400,
+      "office": "Smiley Sans Oblique",
+      "slot": "regular",
+      "aliases": [
+        "Smiley Sans",
+        "Smiley Sans Oblique",
+        "SmileySans-Oblique",
+        "得意黑",
+        "得意黑 斜体"
+      ],
+      "file": "SmileySans/SmileySans-Oblique.ttf",
+      "version": "Version 2.0.1",
+      "sha256": "b447d7e781f08bc95c4c9f23ba71ed2b8ebb639aa7184485c71c4ca5afcd25c4",
+      "source": "https://github.com/atelier-anchor/smiley-sans/releases/download/v2.0.1/smiley-sans-v2.0.1.zip",
+      "origin": "original TTF inside official release",
+      "license": "SmileySans/OFL.txt",
+      "fsType": 8
+    },
+    {
+      "family": "Source Han Sans SC",
+      "style": "ExtraLight",
+      "weight": 250,
+      "office": "Source Han Sans SC ExtraLight",
+      "slot": "regular",
+      "aliases": [
+        "Source Han Sans SC",
+        "Source Han Sans SC ExtraLight",
+        "SourceHanSansSC-ExtraLight",
+        "思源黑体",
+        "思源黑体 ExtraLight"
+      ],
+      "file": "SourceHanSansSC/SourceHanSansSC-ExtraLight.otf",
+      "version": "Version 2.005;addfeatures 5.0.0b21",
+      "sha256": "0f9697397cc718090b438ac7b03e9c6d81c85fe7b7032339be861c9f9cb42e56",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-ExtraLight.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Source Han Sans SC",
+      "style": "Light",
+      "weight": 300,
+      "office": "Source Han Sans SC Light",
+      "slot": "regular",
+      "aliases": [
+        "Source Han Sans SC",
+        "Source Han Sans SC Light",
+        "SourceHanSansSC-Light",
+        "思源黑体",
+        "思源黑体 Light"
+      ],
+      "file": "SourceHanSansSC/SourceHanSansSC-Light.otf",
+      "version": "Version 2.005;addfeatures 5.0.0b21",
+      "sha256": "b6dfc945aae0daf9b15019f59c2f7b18d17da3b92f00c3ec32fb5f0333696d9c",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Light.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Source Han Sans SC",
+      "style": "Normal",
+      "weight": 350,
+      "office": "Source Han Sans SC Normal",
+      "slot": "regular",
+      "aliases": [
+        "Source Han Sans SC",
+        "Source Han Sans SC Normal",
+        "SourceHanSansSC-Normal",
+        "思源黑体",
+        "思源黑体 Normal"
+      ],
+      "file": "SourceHanSansSC/SourceHanSansSC-Normal.otf",
+      "version": "Version 2.005;addfeatures 5.0.0b21",
+      "sha256": "7e5b7e586262f5e187c3397935b3a0dfbe28e08a916be0f60ec7fee2b50abd6d",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Normal.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Source Han Sans SC",
+      "style": "Regular",
+      "weight": 400,
+      "office": "Source Han Sans SC",
+      "slot": "regular",
+      "aliases": [
+        "Source Han Sans SC",
+        "SourceHanSansSC-Regular",
+        "思源黑体"
+      ],
+      "file": "SourceHanSansSC/SourceHanSansSC-Regular.otf",
+      "version": "Version 2.005;addfeatures 5.0.0b21",
+      "sha256": "f1d8611151880c6c336aabeac4640ef434fa13cbfbf1ffe82d0a71b2a5637256",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Source Han Sans SC",
+      "style": "Medium",
+      "weight": 500,
+      "office": "Source Han Sans SC Medium",
+      "slot": "regular",
+      "aliases": [
+        "Source Han Sans SC",
+        "Source Han Sans SC Medium",
+        "SourceHanSansSC-Medium",
+        "思源黑体",
+        "思源黑体 Medium"
+      ],
+      "file": "SourceHanSansSC/SourceHanSansSC-Medium.otf",
+      "version": "Version 2.005;addfeatures 5.0.0b21",
+      "sha256": "1df61d31687d04fd2f928a3bb6ca6cd61f0e988cc267cf317f32406edbb49f70",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Medium.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Source Han Sans SC",
+      "style": "Bold",
+      "weight": 700,
+      "office": "Source Han Sans SC",
+      "slot": "bold",
+      "aliases": [
+        "Source Han Sans SC",
+        "Source Han Sans SC Bold",
+        "SourceHanSansSC-Bold",
+        "思源黑体",
+        "思源黑体 Bold"
+      ],
+      "file": "SourceHanSansSC/SourceHanSansSC-Bold.otf",
+      "version": "Version 2.005;addfeatures 5.0.0b21",
+      "sha256": "df2b90f5bcc6d01dfc964cec5f6d535d6b6aebd26ed7fd79a9c1b3f2112fcb6b",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Bold.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Source Han Sans SC",
+      "style": "Heavy",
+      "weight": 900,
+      "office": "Source Han Sans SC Heavy",
+      "slot": "regular",
+      "aliases": [
+        "Source Han Sans SC",
+        "Source Han Sans SC Heavy",
+        "SourceHanSansSC-Heavy",
+        "思源黑体",
+        "思源黑体 Heavy"
+      ],
+      "file": "SourceHanSansSC/SourceHanSansSC-Heavy.otf",
+      "version": "Version 2.005;addfeatures 5.0.0b21",
+      "sha256": "6374b11bc4c2cd4bd7be1a1d64cf5047906c8a6a025c64e023c6792e50ba985e",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Heavy.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSansSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Source Han Serif SC",
+      "style": "Regular",
+      "weight": 400,
+      "office": "Source Han Serif SC",
+      "slot": "regular",
+      "aliases": [
+        "Source Han Serif SC",
+        "SourceHanSerifSC-Regular",
+        "思源宋体"
+      ],
+      "file": "SourceHanSerifSC/SourceHanSerifSC-Regular.otf",
+      "version": "Version 2.003;hotconv 1.1.1;makeotfexe 2.6.0",
+      "sha256": "78aa7a328fd974df2d688c8a9fd74a33d8334dfa84ab24d9d11efb2ffc464117",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/7889f11bf31170b5d092a083b357c8c8130f89e0/OTF/SimplifiedChinese/SourceHanSerifSC-Regular.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSerifSC/OFL.txt",
+      "fsType": 0
+    },
+    {
+      "family": "Source Han Serif SC",
+      "style": "SemiBold",
+      "weight": 600,
+      "office": "Source Han Serif SC SemiBold",
+      "slot": "regular",
+      "aliases": [
+        "Source Han Serif SC",
+        "Source Han Serif SC SemiBold",
+        "SourceHanSerifSC-SemiBold",
+        "思源宋体",
+        "思源宋体 SemiBold"
+      ],
+      "file": "SourceHanSerifSC/SourceHanSerifSC-SemiBold.otf",
+      "version": "Version 2.003;hotconv 1.1.1;makeotfexe 2.6.0",
+      "sha256": "faf16caeaf207e1926e01af8d9f1a8e71b0e9d8f51bf3b5d9a78f9f30e7e3e31",
+      "source": "https://raw.githubusercontent.com/adobe-fonts/source-han-serif/7889f11bf31170b5d092a083b357c8c8130f89e0/OTF/SimplifiedChinese/SourceHanSerifSC-SemiBold.otf",
+      "origin": "official static OTF",
+      "license": "SourceHanSerifSC/OFL.txt",
+      "fsType": 0
+    }
+  ]
+}

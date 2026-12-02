@@ -1,0 +1,7 @@
+{
+  "inventory": "linux-images.json",
+  "platform": "linux/arm64",
+  "rootLimitBytes": 1000000000,
+  "schemaVersion": 1,
+  "warningBytes": 800000000
+}
