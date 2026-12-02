@@ -59,6 +59,8 @@ def build():
     html = template.replace("{{FILTERS}}", "\n".join(buttons)).replace("{{COUNT}}", str(len(rows)))
     GALLERY.write_text(html.replace("{{CARDS}}", "\n".join(map(card, ordered))), encoding="utf-8")
     md = ["# PPT 设计参考库", "", f"[打开可搜索的 {len(rows)} 页总览](../参考库.html)。也可以在下方按场景或关键词查找。同一参考可出现在多个场景，编号用于回看来源。S 为原样张编号，P 为原版式页码。", "",
+          "P01–P63 灰色版式由打工药丸原创，可按本项目的 [MIT 许可证](../LICENSE) 分发。"
+          "S01–S20 样张改编自 huashu-design，保留[上游 MIT 许可证](../assets/deck-specimens/HUASHU-DESIGN-LICENSE.txt)。", "",
           "按当前材料决定如何使用参考，可以借鉴、组合，也可以独立构图。浏览总览后点击缩略图查看实际 HTML，详情中可打开单页或查看大图。", ""]
     for scene in active:
         md += [f"## {scene}", ""]

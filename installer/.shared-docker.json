@@ -1,5 +1,6 @@
 {
   "inventory": "linux-images.json",
+  "nativeEntry": "scripts/docker-dev.sh",
   "platform": "linux/arm64",
   "rootLimitBytes": 1000000000,
   "schemaVersion": 1,

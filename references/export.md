@@ -14,7 +14,7 @@ python scripts/export.py pptx 项目/现有稿.html -o 项目/套版.pptx --rout
 - **概览和 PDF**。每张独立 HTML 共用同一画布尺寸。浏览器外壳支持缩放、键盘与整套概览，单 HTML 的多页 PDF 传 `--selector`。生成的概览引用源页，移动或分发时一起带上页面、CSS、图片和所用字体。PDF 根据 HTML 实际页面尺寸打印，检查每张只输出一页。由最终 PPTX 导出的校样 PDF 更适合核验收件人看到的真实版面。
 - **从头做的可编辑稿**。选 `structured`，每个文件的 body 固定为 1280×720 CSS 像素（960×540 pt），与 PowerPoint 宽屏物理尺寸一致。正文放 p、h1–h6 或列表标签，背景和边框放外层 div。图像用 img，复杂 CSS 可转到视觉路线。任意一张无效，整次导出返回失败。常规页面文本、形状、图片及带标记的表格和图表会生成原生可编辑对象。
 - **已有视觉稿、客户母版**。选 `rendered`，脚本从实际浏览器布局提取文本、形状和图片；SVG、canvas 按画面保存。可以给一份普通单页 HTML、一个逐页目录或一个含多个页元素的 HTML。多页使用一个能返回每个完整独立页面的选择器，各页需可测量。页面有 JS 外壳时，使用展开的内容页或原先的逐页目录。幻灯片宽高比与客户模板需一致。主题、母版、版式、未绑定的模板占位符保留；导出的新文件替换了模板自带样例页。
-- **样张**。`assets/deck-specimens/` 收录[统一参考库的 HTML 单页及缩略图](specimens.md)。样张仅供构图和叙事比较。`assets/deck_stage.js` 可用于需要跨页交互的单文件演示。`assets/deck_index.html`、样张与部分 HTML 转换逻辑源自互联网公开素材，请合理使用。
+- **样张与演示外壳**。参考库提供[HTML 单页及缩略图](specimens.md)，用于比较构图和叙事。`assets/deck_stage.js` 支持跨页交互，`assets/deck_index.html` 生成概览。这两个文件、S01–S20 样张及总览图来自 huashu-design，`scripts/html2pptx.cjs` 也基于该项目的转换器适配。[上游 MIT 许可证](../assets/deck-specimens/HUASHU-DESIGN-LICENSE.txt)
 
 ## 原生导出与应用授权
 

@@ -1,6 +1,7 @@
 {
   "name": "@workpill/skills",
   "version": "0.1.0",
+  "license": "MIT",
   "description": "打工药丸 Agent Skills 安装器",
   "type": "module",
   "bin": { "workpill-skills": "bin/workpill-skills.mjs" },

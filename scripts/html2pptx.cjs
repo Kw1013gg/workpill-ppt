@@ -1,7 +1,6 @@
-// Copyright (c) 2026 alchaincyf (打工药丸). MIT License.
+// Copyright (c) 2026 alchaincyf (花叔). MIT License.
 //
-// 独立实现：按一份只描述输入、输出和可观察行为的规格从零编写，实现过程中没有
-// 查看其他 html2pptx 的源码。依赖 Playwright 与 pptxgenjs 两个公开库。
+// Workpill PPT 基于 huashu-design 的 scripts/html2pptx.js 适配，使用 Playwright 和 pptxgenjs。
 //
 // 职责：把一页 960pt×540pt（约定俗成，实际以 body 尺寸为准）的 HTML，用 Playwright
 // 起一个真实 Chromium 打开、量出每个元素的渲染结果（位置/尺寸/computed style），

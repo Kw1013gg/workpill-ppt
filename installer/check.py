@@ -14,6 +14,7 @@ from zipfile import ZipFile
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tarball", type=Path)
+    parser.add_argument("--previous", type=Path, help="用上一版 tgz 实测安装、升级和切回")
     args = parser.parse_args()
     with TemporaryDirectory() as tmp:
         root = Path(tmp)
@@ -26,8 +27,8 @@ def main():
         env = {k:v for k,v in os.environ.items() if k not in {
             "CODEX_THREAD_ID","CODEX_SESSION_ID","CLAUDECODE","CLAUDE_CODE_SESSION_ID","PI_CODING_AGENT","WORKPILL_AGENT"}}
         env["WORKPILL_HOME"] = str(root / "store")
-        def run(*args, code=0, host=None, json_output=True):
-            cmd = ["node",str(package/"bin/workpill-skills.mjs"),*args]
+        def run(*args, code=0, host=None, json_output=True, cli=package):
+            cmd = ["node",str(cli/"bin/workpill-skills.mjs"),*args]
             if json_output:
                 cmd.append("--json")
             result = subprocess.run(cmd, cwd=project, env={**env, **(host or {})}, capture_output=True,
@@ -37,6 +38,19 @@ def main():
                 return json.loads(result.stdout)
             return (result.stdout + result.stderr).strip()
         run("add",skill,"--project",code=1)
+        if args.previous:
+            prior = root / "previous"
+            with tarfile.open(args.previous) as archive:
+                archive.extractall(prior, filter="data")
+            previous = prior / "package"
+            for command, cli in [("add", previous), ("update", package), ("update", previous)]:
+                version = json.loads((cli / "package.json").read_bytes())["version"]
+                row, = run(command, skill, "--agent", "pi", "--project", cli=cli)
+                installed, = run("list", skill, "--project", cli=cli)
+                release = json.loads((Path(row["path"]) / "workpill-release.json").read_bytes())
+                assert installed["version"] == release["version"] == version
+            run("remove", skill, "--agent", "pi", "--project", cli=previous)
+            print("通过：上一版安装、跨版本升级及切回")
         run("add",skill,"--project",host={"PI_CODING_AGENT":"1"})
         shared = project / ".agents/skills" / skill
         assert shared.is_dir()

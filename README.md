@@ -41,17 +41,14 @@ npx -y @workpill/skills remove workpill-ppt --agent pi
 
 ## 构建与发布
 
-从本目录执行 `python3 installer/pack.py`。构建使用锁定的安装器依赖，输出在 `dist/`，含安装器 tgz、独立字体 tgz、WorkBuddy ZIP。首发前可用打包件安装（用实际绝对路径替换示例）：
+在源码仓库根目录运行下面的命令，选择 `patch`、`minor` 或 `major`。脚本统一升版、打包并实测从上一版升级。验证通过后，输入完整版本号确认发布到 npm，或按回车保留本地产物。
 
 ```sh
-npx --yes --package="/path/to/workpill-skills-0.1.0.tgz" workpill-skills add workpill-ppt --agent pi
+python3 installer/release.py
 ```
 
-首发前制作时设置 `WORKPILL_FONT_PACKAGE` 为本地字体 tgz 的绝对路径。其余依赖按制作环境复用或下载。正式发布时由持有 @workpill 命名空间权限的维护者依次发布字体包和安装器：
+Workpill PPT 与安装器共用产品版本号，字体包独立升版。已验证的产物保存在 `dist/vX.Y.Z/`。源码仓库的 `RELEASE.md` 说明发布、重试与回退步骤，`CHANGELOG.md` 记录各版变化。
 
-```sh
-npm publish ./dist/workpill-ppt-fonts-0.1.0.tgz --access public
-npm publish ./dist/workpill-skills-0.1.0.tgz --access public
-```
+## 许可证
 
-本开发目录的 `scripts/workpill` 和现有项目/用户技能链接均可继续使用。更新字体或制作逻辑时，同步维护安装器目录中的版本清单并重新打包。
+打工药丸原创代码、Skill 文本和 P01–P63 灰色版式使用 [MIT 许可证](LICENSE)。演示外壳、概览页、S01–S20 样张及其总览图，以及 HTML 转 PPTX 转换器的上游实现，来自花叔的 [huashu-design](https://github.com/alchaincyf/huashu-design)。Skill 和 WorkBuddy ZIP 随附上游的完整 [MIT 许可证](https://github.com/alchaincyf/huashu-design/blob/master/LICENSE)。字体和其他第三方依赖保留各自的许可证与署名。
