@@ -10,19 +10,21 @@ Workpill PPT 是一个帮你做中文 PPT 的 Skill，装在 Codex、Claude Code
 
 [看看 83 个排版例子](https://github.com/Kw1013gg/workpill-ppt/blob/main/references/specimens.md)
 
-## 怎么装
+## 安装和升级
 
-用 Codex、Claude Code 这类能跑命令的工具，直接把下面这句话发过去就行。
+**复制下面这句话，发给 Codex、Claude Code 等能运行命令的助手就行。** 第一次安装和以后升级都用这句话。
 
-> 帮我装一下 Workpill PPT。请运行 `npx -y @workpill/skills add workpill-ppt`。装好后告诉我怎么用。
-
-也可以自己装。打开电脑上的终端，粘贴这行，按回车。
-
-```sh
-npx -y @workpill/skills add workpill-ppt
+```text
+请直接运行 `npx -y @workpill/skills@latest add workpill-ppt`，帮我安装或升级 Workpill PPT，装好后告诉我怎么用。
 ```
 
-安装需要 Node.js 22.20 或更高版本和 npm。如果终端问你装到哪里，选平时用的工具就好，可以多选。
+想自己装，也可以在终端运行这条命令。
+
+```sh
+npx -y @workpill/skills@latest add workpill-ppt
+```
+
+安装需要 Node.js 22.20 或更高版本和 npm。第一次在终端里安装，选你平时用的工具就好。以后再跑这条命令，会按上次的选择更新。
 
 看到「入口已安装」和安装路径，就可以开个新对话试试了。
 
@@ -49,7 +51,7 @@ npx -y @workpill/skills add workpill-ppt
 **看到「未识别当前宿主」怎么办？** 安装器没认出你用的是哪个工具。把工具名加到安装命令末尾，比如装到 Codex 就这么写。
 
 ```sh
-npx -y @workpill/skills add workpill-ppt --agent codex
+npx -y @workpill/skills@latest add workpill-ppt --agent codex
 ```
 
 | 你用的工具 | 加在命令末尾的参数 | 装好后怎么用 |
@@ -82,12 +84,11 @@ node scripts/workpill.mjs doctor
 
 制作 PPT 需要 Python 3.10 或更高版本，也可以用 uv 安装 Python。导出时会用到 Node.js 和 Playwright。用 Linux 的话，系统还得装好 Chromium 需要的运行库。
 
-## 怎么更新和卸载
+## 查看版本和卸载
 
 | 想做什么 | 在终端运行 |
 | --- | --- |
 | 看装在哪儿、现在用的是哪一版 | `npx -y @workpill/skills list` |
-| 更新到最新版 | `npx -y @workpill/skills@latest update workpill-ppt` |
 | 只卸载 Pi 里的 Workpill PPT | `npx -y @workpill/skills remove workpill-ppt --agent pi` |
 | 退回 0.1.0 版 | `npx -y @workpill/skills@0.1.0 update workpill-ppt` |
 
@@ -111,7 +112,7 @@ Codex、Pi 和 Grok Build 共用一个技能目录。比如你给 Codex 和 Pi �
 <details>
 <summary>给帮忙安装的 Agent</summary>
 
-请在当前工具里运行 `npx -y @workpill/skills add workpill-ppt`。用户指定了工具或项目范围，就按用户的要求装。无法识别当前工具时，按上表加上 `--agent` 重试，确实判断不了再问用户。多个工具可以写成 `--agent codex,pi,grok`。需要读取命令结果时可加 `--json`。
+安装和升级都用文首的命令。用户指定了工具或项目范围，就按用户的要求装。无法识别当前工具时，按上表加上 `--agent` 重试，确实判断不了再问用户。多个工具可以写成 `--agent codex,pi,grok`。需要读取命令结果时可加 `--json`。
 
 保留已有的开发版和用户自己改过的文件。装完告诉用户装到了哪里、第一句怎么说。还需要导入 ZIP 或授权时，写清楚选哪个文件、在哪儿操作。如果你没法执行命令，就把完整命令发给用户。
 

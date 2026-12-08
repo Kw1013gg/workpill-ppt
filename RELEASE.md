@@ -70,18 +70,17 @@ python3 installer/release.py verify-latest 0.1.1
 
 复核 dist/v0.1.1/verify-latest.json 中的提交与摘要。维护者为该完整提交创建 v0.1.1 标签并推送，已有同名标签须核对剥离后的提交，冲突时停止。建立正式 GitHub Release，附同一份 workpill-ppt.zip 和 SHA256SUMS，说明 npm 安装、升级和回退方式。最终核对正式状态、标签、默认安装以及附件下载摘要。首版 0.1.0 早于源码仓库，保留[历史验证记录](兼容性验证.md)，不追补无法确定来源的标签。
 
-## 用户怎么升级
+## 用户怎么安装和升级
 
 | 目的 | 命令 |
 | --- | --- |
-| 首次安装稳定版 | `npx -y @workpill/skills@latest add workpill-ppt` |
+| 首次安装或升级到最新版 | `npx -y @workpill/skills@latest add workpill-ppt` |
 | 查看托管安装的版本和位置 | `npx -y @workpill/skills@latest list workpill-ppt` |
-| 升级已有个人安装 | `npx -y @workpill/skills@latest update workpill-ppt` |
-| 升级当前项目安装 | 在原项目执行 `npx -y @workpill/skills@latest update workpill-ppt --project` |
+| 只在当前项目安装或升级 | 在原项目执行 `npx -y @workpill/skills@latest add workpill-ppt --project` |
 | 验收已公开的候选版 | 在专用测试项目执行 `npx -y @workpill/skills@next add workpill-ppt --agent codex --project` |
 | 将已有个人安装切回指定版本 | 例如 `npx -y @workpill/skills@0.1.0 update workpill-ppt`。项目安装追加 `--project` |
 
-当前安装器按本次 npx 选中的包内容更新已经登记的入口。`--version` 显示这次运行的安装器版本，`list` 显示实际安装的 Skill 版本。WorkBuddy 桌面个人安装会生成对应版本的 ZIP，用户需要在客户端重新导入。若安装器报告保留本地改动，先备份或迁出个人修改，再处理该入口。
+在工具里运行时，默认安装或更新当前工具。普通终端里再次运行会沿用同一范围上次登记的工具，指定 `--agent` 可单独选择。旧的 `update` 命令仍可用。`--version` 显示这次运行的安装器版本，`list` 显示实际安装的 Skill 版本。WorkBuddy 桌面个人安装会生成对应版本的 ZIP，用户需要在客户端重新导入。若安装器报告保留本地改动，先备份或迁出个人修改，再处理该入口。
 
 ## 发布中断或版本有问题
 

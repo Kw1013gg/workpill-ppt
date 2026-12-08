@@ -40,7 +40,7 @@ export async function choose(explicit, ids, skill, command) {
     throw Error(
       '未识别当前宿主。可选 ' +
         ids.join(', ') +
-        '。请按实际宿主重试，例如 npx -y @workpill/skills ' +
+        '。请按实际宿主重试，例如 npx -y @workpill/skills@latest ' +
         command +
         ' ' +
         skill +

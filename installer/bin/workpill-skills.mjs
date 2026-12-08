@@ -5,7 +5,7 @@ import { parseArgs } from 'node:util';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { choose, destination } from '../lib/targets.mjs';
+import { choose, destination, host } from '../lib/targets.mjs';
 import {
   home,
   hash,
@@ -21,10 +21,10 @@ import {
 const pkg = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const catalog = JSON.parse(fs.readFileSync(path.join(pkg, 'catalog.json')));
 const help = `打工药丸 Skills
-  npx -y @workpill/skills add workpill-ppt [--agent claude-code,pi] [--project]
+安装或升级到最新版，再跑同一条命令就行。
+  npx -y @workpill/skills@latest add workpill-ppt [--agent claude-code,pi] [--project]
   npx -y @workpill/skills list
   npx -y @workpill/skills doctor [workpill-ppt]
-  npx -y @workpill/skills@latest update workpill-ppt [--agent pi] [--project]
   npx -y @workpill/skills remove workpill-ppt [--agent pi] [--project]
 默认使用个人目录；--project 使用当前目录。--json 输出机器可读结果。
 目标：codex、claude-code、pi、grok、antigravity、workbuddy（桌面）、codebuddy（Code CLI）。`;
@@ -164,16 +164,16 @@ async function main() {
   const tracked = readState().filter(
     (r) => r.skill === name && r.project === project
   );
-  const defaultUpdate =
-    command === 'update'
-      ? [...new Set(tracked.flatMap((r) => r.agents))].join(',')
-      : '';
-  if (command === 'update' && !values.agent && !defaultUpdate) {
+  // A plain terminal has no host marker. Reuse this scope's previous selection.
+  const reuse = command === 'add' && !values.agent && !host() && tracked.length > 0;
+  const updateOnly = command === 'update' || reuse;
+  const registered = [...new Set(tracked.flatMap((r) => r.agents))].join(',');
+  if (updateOnly && !values.agent && !registered) {
     show();
     return;
   }
   const ids = await choose(
-    values.agent || defaultUpdate,
+    values.agent || (updateOnly ? registered : undefined),
     def.targets,
     name,
     command
@@ -219,7 +219,7 @@ async function main() {
             });
           }
         } else {
-          if (command === 'update' && !old) {
+          if (updateOnly && !old) {
             report.push({
               agents: selected,
               status: '没有相应的托管安装记录',

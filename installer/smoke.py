@@ -37,7 +37,7 @@ def isolated(root):
 
 
 def exercise(version, *, local=None, fonts=None, tag=None, previous=None, core=True):
-    source = str(local.resolve()) if local else PRODUCT + ("@" + tag if tag else "")
+    source = str(local.resolve()) if local else f"{PRODUCT}@{tag or 'latest'}"
     with TemporaryDirectory() as tmp:
         root = Path(tmp).resolve()
         env = isolated(root)
@@ -49,14 +49,15 @@ def exercise(version, *, local=None, fonts=None, tag=None, previous=None, core=T
             if os.environ.get(key):
                 env[key] = os.environ[key]
 
-        def install(spec, target, command):
+        def install(spec, target, *, first):
             cmd = [shutil.which("npx") or "npx", "-y"]
             if local:
                 cmd += ["--offline", "--package", spec, "workpill-skills"]
             else:
                 cmd.append(spec)
-            cmd += [command, SKILL, "--agent", "pi", "--project", "--json"]
-            result = subprocess.run(cmd, cwd=project, env=env, check=True, stdout=subprocess.PIPE)
+            cmd += ["add", SKILL, "--project", "--json"]
+            run_env = {**env, "PI_CODING_AGENT": "1"} if first else env
+            result = subprocess.run(cmd, cwd=project, env=run_env, check=True, stdout=subprocess.PIPE)
             row, = json.loads(result.stdout)
             link = Path(row["path"])
             if (link != project / ".agents/skills" / SKILL or not link.resolve().is_relative_to(root)
@@ -66,8 +67,8 @@ def exercise(version, *, local=None, fonts=None, tag=None, previous=None, core=T
             return link
 
         if previous:
-            install(f"{PRODUCT}@{previous}", previous, "add")
-        link = install(source, version, "update" if previous else "add")
+            install(f"{PRODUCT}@{previous}", previous, first=True)
+        link = install(source, version, first=not previous)
         if core:
             html = project / "sample.html"
             output = project / "sample.pptx"

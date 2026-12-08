@@ -43,14 +43,21 @@ def main():
             with tarfile.open(args.previous) as archive:
                 archive.extractall(prior, filter="data")
             previous = prior / "package"
-            for command, cli in [("add", previous), ("update", package), ("update", previous)]:
+            for command, cli in [("add", previous), ("add", package), ("update", previous)]:
                 version = json.loads((cli / "package.json").read_bytes())["version"]
-                row, = run(command, skill, "--agent", "pi", "--project", cli=cli)
+                row, = run(command, skill, "--project", cli=cli,
+                           host={"PI_CODING_AGENT": "1"} if cli == previous else None)
                 installed, = run("list", skill, "--project", cli=cli)
                 release = json.loads((Path(row["path"]) / "workpill-release.json").read_bytes())
                 assert installed["version"] == release["version"] == version
             run("remove", skill, "--agent", "pi", "--project", cli=previous)
-            print("通过：上一版安装、跨版本升级及切回")
+            run("add", skill, "--agent", "pi,claude-code", cli=previous)
+            upgraded = run("add", skill)
+            target = json.loads((package / "package.json").read_bytes())["version"]
+            assert len(upgraded) == 2 and all(row["version"] == target for row in upgraded)
+            assert run("add", skill) == upgraded
+            run("remove", skill, "--agent", "pi,claude-code")
+            print("通过：同一条 add 命令升级个人和项目安装、重复执行及旧版切回")
         run("add",skill,"--project",host={"PI_CODING_AGENT":"1"})
         shared = project / ".agents/skills" / skill
         assert shared.is_dir()
@@ -83,10 +90,10 @@ def main():
         manifest["files"]["SKILL.md"]=sha256(ref.read_bytes()).hexdigest()
         file.write_text(json.dumps(manifest),encoding="utf-8")
         (old/"local-note.txt").write_text("keep",encoding="utf-8")
-        run("update",skill,"--agent","pi","--project",code=1)
+        run("add",skill,"--project",code=1)
         assert shared.resolve()==old and (old/"local-note.txt").read_text()=="keep"
         (old/"local-note.txt").unlink()
-        run("update",skill,"--project")
+        run("add",skill,"--project")
         assert shared.resolve()!=old
         assert (shared/"SKILL.md").read_bytes()==ref.read_bytes()
         # Corrupt the next release; a rejected package must leave the current link usable.

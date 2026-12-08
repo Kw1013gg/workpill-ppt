@@ -4,6 +4,7 @@
 
 ## 0.1.1 · 2026-12-09
 
+- 安装和升级都用 `npx -y @workpill/skills@latest add workpill-ppt`。在终端里再跑一次，就会更新之前装过的工具。
 - 样稿与成稿预览页的主站按钮和离线复制地址统一指向 [打工药丸商城](https://work-pill.com/shop)。
 - 补充 npm 仓库与反馈入口，明确安装位置、升级、备份和恢复方式。
 
