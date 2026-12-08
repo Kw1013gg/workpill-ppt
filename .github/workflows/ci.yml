@@ -11,13 +11,14 @@ permissions:
 
 jobs:
   scope:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     outputs:
       package: ${{ steps.plan.outputs.package }}
       platforms: ${{ steps.plan.outputs.platforms }}
       panel: ${{ steps.plan.outputs.panel }}
       export: ${{ steps.plan.outputs.export }}
       release: ${{ steps.plan.outputs.release }}
+      sha256: ${{ steps.bundle.outputs.sha256 }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -29,6 +30,24 @@ jobs:
         run: python3 installer/ci.py plan
       - if: steps.plan.outputs.release == 'true'
         run: python3 tests/test_release.py
+      # Build once on a POSIX checkout so npm preserves the CLI's executable bit.
+      - if: steps.plan.outputs.package == 'true'
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.20.0'
+          package-manager-cache: false
+      - id: bundle
+        if: steps.plan.outputs.package == 'true'
+        run: python3 installer/ci.py build
+      - if: steps.plan.outputs.package == 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ci-installer
+          path: dist/ci/*.tgz
+          if-no-files-found: error
+          overwrite: true
+          compression-level: 0
+          retention-days: 7
 
   package:
     needs: scope
@@ -53,6 +72,10 @@ jobs:
         with:
           node-version: '22.20.0'
           package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: ci-installer
+          path: dist/ci
       - if: runner.os == 'Linux' && (needs.scope.outputs.panel == 'true' || needs.scope.outputs.export == 'true')
         run: |
           npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund
@@ -62,4 +85,7 @@ jobs:
           python -m pip install Pillow==13.0.0
           python tests/test_panel_upgrade.py
           python tests/test_shop.py
-      - run: python installer/ci.py package ${{ runner.os == 'Linux' && needs.scope.outputs.export == 'true' && '--export' || '' }}
+      - name: Verify and install the audited tarball
+        env:
+          PACKAGE_SHA256: ${{ needs.scope.outputs.sha256 }}
+        run: python installer/ci.py install ${{ runner.os == 'Linux' && needs.scope.outputs.export == 'true' && '--export' || '' }}

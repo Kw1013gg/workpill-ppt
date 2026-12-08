@@ -12,6 +12,10 @@ import pack
 import release
 import smoke
 
+# Playwright 1.59.1 ships Chromium headless shell for Ubuntu 24.04.
+LINUX = "ubuntu-24.04"
+CI_DIR = pack.ROOT / "dist" / "ci"
+
 
 def plan(paths):
     def changed(*prefixes):
@@ -28,7 +32,7 @@ def plan(paths):
                             "agents/", "references/", "参考库.html", "installer/catalog", "installer/audit.py")
     return {"package": package, "panel": panel, "export": export,
             "release": workflow or changed("installer/", "tests/test_release"),
-            "platforms": ["ubuntu-latest", "macos-latest", "windows-latest"] if platforms else ["ubuntu-latest"]}
+            "platforms": [LINUX, "macos-latest", "windows-latest"] if platforms else [LINUX]}
 
 
 def docs():
@@ -41,20 +45,29 @@ def docs():
                     raise ValueError(f"{path} 链接失效 {target}")
 
 
-def package(core):
+def build(out):
     config = json.loads((pack.HERE / "catalog.json").read_bytes())
     pkg = json.loads((pack.HERE / "package.json").read_bytes())
     lock = json.loads((pack.HERE / "package-lock.json").read_bytes())
     version = pkg["version"]
     if not version == lock["version"] == lock["packages"][""]["version"] == config[pack.NAME]["version"]:
         raise ValueError("安装器与清单版本不一致")
-    with TemporaryDirectory() as tmp:
-        out = Path(tmp)
-        pack.build(out, config, pkg, include_fonts=False, lock=lock)
-        release.verify_archives(out, config[pack.NAME], {}, False)
-        path = out / release.tgz(pkg["name"], version)
-        subprocess.run([sys.executable, str(pack.HERE / "check.py"), str(path)], check=True)
-        smoke.exercise(version, local=path, core=core)
+    pack.build(out, config, pkg, include_fonts=False, lock=lock)
+    release.verify_archives(out, config[pack.NAME], {}, False)
+    return out / release.tgz(pkg["name"], version)
+
+
+def exercise(path, core):
+    version = json.loads((pack.HERE / "package.json").read_bytes())["version"]
+    subprocess.run([sys.executable, str(pack.HERE / "check.py"), str(path)], check=True)
+    smoke.exercise(version, local=path, core=core)
+
+
+def downloaded_package():
+    path, = CI_DIR.glob("*.tgz")
+    if path.is_symlink() or pack.digest(path) != os.environ["PACKAGE_SHA256"]:
+        raise ValueError("下载的 CI 安装包与已通过检查的文件不一致")
+    return path
 
 
 if __name__ == "__main__":
@@ -67,7 +80,14 @@ if __name__ == "__main__":
             for k, v in plan(paths).items():
                 print(f"{k}={json.dumps(v)}", file=out)
         docs()
+    elif sys.argv[1] == "build":
+        path = build(CI_DIR)
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+            print(f"sha256={pack.digest(path)}", file=out)
+    elif sys.argv[1] == "install":
+        exercise(downloaded_package(), "--export" in sys.argv)
     elif sys.argv[1] == "package":
-        package("--export" in sys.argv)
+        with TemporaryDirectory() as tmp:
+            exercise(build(Path(tmp)), "--export" in sys.argv)
     else:
-        raise SystemExit("需要 plan 或 package")
+        raise SystemExit("需要 plan、build、install 或 package")
