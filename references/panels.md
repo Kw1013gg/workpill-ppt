@@ -65,4 +65,4 @@ workpill deliver --review 项目/方向.json --pdf 项目/正式稿.pdf --pptx �
 
 ### 官网入口
 
-两种面板页首都有带 Work Pills Logo 的「聚合中转，GPT充值」。通过 `workpill view` 展示时，用户点击才会调用运行服务这台电脑的默认浏览器打开 `https://work-pill.com`，面板停在当前页。纯离线 HTML、普通静态托管或系统浏览器调用失败时，会提供可复制的网址。PPTX、PDF 的下载仍由面板直接提供。
+两种面板页首都有带 Work Pills Logo 的「聚合中转，GPT充值」。通过 `workpill view` 展示时，用户点击才会调用运行服务这台电脑的默认浏览器打开 `https://work-pill.com/shop`，面板停在当前页。纯离线 HTML、普通静态托管或系统浏览器调用失败时，会提供可复制的网址。PPTX、PDF 的下载仍由面板直接提供。

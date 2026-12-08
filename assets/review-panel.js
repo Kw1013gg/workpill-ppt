@@ -3,7 +3,7 @@
 const byId = id => document.getElementById(id);
 const data = JSON.parse(byId('content').textContent);
 const modal = byId('modal');
-const website = 'https://work-pill.com';
+const website = 'https://work-pill.com/shop';
 let activePage = 0;
 let zoomState = null;
 let statusTimer;

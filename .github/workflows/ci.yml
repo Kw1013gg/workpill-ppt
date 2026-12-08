@@ -1,0 +1,65 @@
+name: Workpill PPT checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scope:
+    runs-on: ubuntu-latest
+    outputs:
+      package: ${{ steps.plan.outputs.package }}
+      platforms: ${{ steps.plan.outputs.platforms }}
+      panel: ${{ steps.plan.outputs.panel }}
+      export: ${{ steps.plan.outputs.export }}
+      release: ${{ steps.plan.outputs.release }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: plan
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: python3 installer/ci.py plan
+      - if: steps.plan.outputs.release == 'true'
+        run: python3 tests/test_release.py
+
+  package:
+    needs: scope
+    if: needs.scope.outputs.package == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(needs.scope.outputs.platforms) }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+      PLAYWRIGHT_BROWSERS_PATH: ${{ github.workspace }}/dist/preview/browsers
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '22.20.0'
+          package-manager-cache: false
+      - if: runner.os == 'Linux' && (needs.scope.outputs.panel == 'true' || needs.scope.outputs.export == 'true')
+        run: |
+          npm install --ignore-scripts --no-save --no-package-lock --no-audit --no-fund
+          ./node_modules/.bin/playwright install --with-deps chromium --only-shell
+      - if: runner.os == 'Linux' && needs.scope.outputs.panel == 'true'
+        run: |
+          python -m pip install Pillow==13.0.0
+          python tests/test_panel_upgrade.py
+          python tests/test_shop.py
+      - run: python installer/ci.py package ${{ runner.os == 'Linux' && needs.scope.outputs.export == 'true' && '--export' || '' }}

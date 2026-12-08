@@ -3,7 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
-import os
+from smoke import isolated
 from pathlib import Path
 import shutil
 import subprocess
@@ -12,6 +12,8 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile
 
 def main():
+    if not __debug__:
+        raise SystemExit("验收不可禁用断言")
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("tarball", type=Path)
     parser.add_argument("--previous", type=Path, help="用上一版 tgz 实测安装、升级和切回")
@@ -24,9 +26,7 @@ def main():
             archive.extractall(root, filter="data")
         package = root / "package"
         skill = "workpill-ppt"
-        env = {k:v for k,v in os.environ.items() if k not in {
-            "CODEX_THREAD_ID","CODEX_SESSION_ID","CLAUDECODE","CLAUDE_CODE_SESSION_ID","PI_CODING_AGENT","WORKPILL_AGENT"}}
-        env["WORKPILL_HOME"] = str(root / "store")
+        env = isolated(root)
         def run(*args, code=0, host=None, json_output=True, cli=package):
             cmd = ["node",str(cli/"bin/workpill-skills.mjs"),*args]
             if json_output:

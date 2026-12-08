@@ -13,7 +13,7 @@ from urllib.parse import quote, unquote, urlsplit
 from panels import file_digest, panel, read_panel_data
 from catalog import ASSETS, GALLERY, ROOT, entries
 
-WEBSITE = "https://work-pill.com"
+WEBSITE = "https://work-pill.com/shop"
 
 
 def open_website():

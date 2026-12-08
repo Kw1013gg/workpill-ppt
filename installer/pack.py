@@ -1,5 +1,6 @@
 """Build the Workpill installer, import ZIP, and optional standalone font package."""
 import argparse
+import audit
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -25,8 +26,12 @@ def digest(path):
 def font_inventory(config):
     faces = json.loads((ROOT / config["fontFiles"]).read_text(encoding="utf-8"))["faces"]
     fonts = ROOT / "assets/fonts"
-    files = {name: digest(fonts / name) for name in
-             sorted({face[key] for face in faces for key in ("file", "license")})}
+    files = {}
+    for name in sorted({face[key] for face in faces for key in ("file", "license")}):
+        path = fonts / audit.safe_name(name)
+        if not path.is_file() or path.resolve() != path or path.suffix not in (".otf", ".ttf", ".txt"):
+            raise ValueError(f"字库文件不安全 {name}")
+        files[name] = digest(path)
     for face in faces:
         if files[face["file"]] != face["sha256"]:
             raise ValueError("字库校验失败 " + face["file"])
@@ -34,7 +39,12 @@ def font_inventory(config):
 
 
 def build(out, catalog, package, *, include_fonts=True, lock=None):
+    if out.exists() and any(out.iterdir()):
+        raise ValueError(f"输出目录非空，请另选目录，已保留 {out}")
     out.mkdir(parents=True, exist_ok=True)
+    public = audit.public_files()
+    if lock is None:
+        lock = json.loads((HERE / "package-lock.json").read_bytes())
     config = catalog[NAME]
     font_files = font_inventory(config)
     npm = shutil.which("npm")
@@ -45,25 +55,19 @@ def build(out, catalog, package, *, include_fonts=True, lock=None):
         cli = stage / "cli"
         skill = cli / "payload" / NAME
         skill.mkdir(parents=True)
-        for item in ["bin", "lib"]:
-            shutil.copytree(HERE / item, cli / item)
+        for name in public:
+            if name.endswith((".otf", ".ttf")) or name == "README.md":
+                continue
+            dest = cli / name.removeprefix("installer/") if name.startswith("installer/") else skill / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / name, dest)
         write(cli / "catalog.json", catalog)
         write(cli / "package.json", package)
         ci = [npm, "ci", "--prefer-offline", "--ignore-scripts", "--no-audit", "--no-fund"]
-        if lock is not None:
-            write(cli / "package-lock.json", lock)
-            subprocess.run(ci, cwd=cli, check=True)
-        else:
-            if not (HERE / "node_modules/skills/package.json").is_file():
-                subprocess.run(ci, cwd=HERE, check=True)
-            shutil.copytree(HERE / "node_modules", cli / "node_modules", symlinks=True)
+        write(cli / "package-lock.json", lock)
+        subprocess.run(ci, cwd=cli, check=True)
         for item in ["README.md", "LICENSE"]:
             shutil.copy2(ROOT / item, cli / item)
-        for item in ["SKILL.md", "参考库.html", "package.json", "LICENSE"]:
-            shutil.copy2(ROOT / item, skill / item)
-        ignore = shutil.ignore_patterns(".DS_Store", "__pycache__", "*.pyc", "*.otf", "*.ttf")
-        for item in ["scripts", "agents", "assets", "references"]:
-            shutil.copytree(ROOT / item, skill / item, ignore=ignore)
         release = {k: config[k] for k in ["version", "fontPackage", "fontVersion"]}
         write(skill / "workpill-release.json", release)
         imports = cli / "imports"
@@ -88,6 +92,8 @@ def build(out, catalog, package, *, include_fonts=True, lock=None):
                 shutil.copy2(ROOT / "assets/fonts" / rel, target)
             write(fontpkg / "package.json", {
                 "name": FONT_NAME, "version": config["fontVersion"], "license": "OFL-1.1",
+                "repository": {**package["repository"], "directory": "assets/fonts"},
+                "homepage": package["homepage"], "bugs": package["bugs"],
                 "description": "Workpill PPT 静态中文字库", "publishConfig": {"access": "public"}
             })
             packages.insert(0, fontpkg)
@@ -99,8 +105,12 @@ def build(out, catalog, package, *, include_fonts=True, lock=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--out", type=Path, default=ROOT / "dist")
-    out = parser.parse_args().out.resolve()
+    parser.add_argument("--out", type=Path, default=ROOT / "dist" / "preview" / "package")
+    parser.add_argument("--fonts", action="store_true", help="同时生成独立字库")
+    args = parser.parse_args()
+    out = args.out.resolve()
+    if out.is_relative_to(ROOT / "dist") and not out.is_relative_to(ROOT / "dist" / "preview"):
+        parser.error("dist 内试包仅可写入 preview 子目录")
     build(out, json.loads((HERE / "catalog.json").read_text(encoding="utf-8")),
-          json.loads((HERE / "package.json").read_text(encoding="utf-8")))
+          json.loads((HERE / "package.json").read_text(encoding="utf-8")), include_fonts=args.fonts)
     print(out)

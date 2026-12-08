@@ -1,14 +1,44 @@
 {
   "name": "@workpill/skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "license": "MIT",
   "description": "打工药丸 Agent Skills 安装器",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Kw1013gg/workpill-ppt.git",
+    "directory": "installer"
+  },
+  "homepage": "https://github.com/Kw1013gg/workpill-ppt#readme",
+  "bugs": {
+    "url": "https://github.com/Kw1013gg/workpill-ppt/issues"
+  },
   "type": "module",
-  "bin": { "workpill-skills": "bin/workpill-skills.mjs" },
-  "engines": { "node": ">=22.20.0" },
-  "dependencies": { "skills": "1.9.1", "proper-lockfile": "4.1.2" },
-  "bundleDependencies": ["skills", "proper-lockfile"],
-  "files": ["bin", "lib", "catalog.json", "payload", "imports", "README.md"],
-  "publishConfig": { "access": "public" },
-  "scripts": { "prepublishOnly": "node -e \"require('fs').accessSync('payload/workpill-ppt/SKILL.md')\"" }
+  "bin": {
+    "workpill-skills": "bin/workpill-skills.mjs"
+  },
+  "engines": {
+    "node": ">=22.20.0"
+  },
+  "dependencies": {
+    "skills": "1.9.1",
+    "proper-lockfile": "4.1.2"
+  },
+  "bundleDependencies": [
+    "skills",
+    "proper-lockfile"
+  ],
+  "files": [
+    "bin",
+    "lib",
+    "catalog.json",
+    "payload",
+    "imports",
+    "README.md"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "prepublishOnly": "node -e \"require('fs').accessSync('payload/workpill-ppt/SKILL.md')\""
+  }
 }

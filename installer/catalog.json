@@ -1,10 +1,18 @@
 {
   "workpill-ppt": {
-    "version": "0.1.0",
+    "version": "0.1.1",
     "fontPackage": "@workpill/ppt-fonts@0.1.0",
     "fontVersion": "0.1.0",
     "fontFiles": "assets/fonts/catalog.json",
-    "targets": ["codex", "claude-code", "pi", "grok", "antigravity", "workbuddy", "codebuddy"],
+    "targets": [
+      "codex",
+      "claude-code",
+      "pi",
+      "grok",
+      "antigravity",
+      "workbuddy",
+      "codebuddy"
+    ],
     "doctor": "scripts/workpill.mjs"
   }
 }

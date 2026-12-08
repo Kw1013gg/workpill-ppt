@@ -17,7 +17,9 @@ from urllib.parse import quote
 from urllib.request import urlopen
 from zipfile import ZipFile
 
+import audit
 import pack
+import smoke
 
 ROOT = pack.ROOT
 DIST = ROOT / "dist"
@@ -91,6 +93,8 @@ def previous_fonts(previous, current):
 
 def check_font_archive(path, version, files):
     with tarfile.open(path) as archive:
+        if audit.members(archive) != {"package/" + n for n in [*files, "package.json"]}:
+            raise ValueError("字体包公开清单不符")
         pkg = archive_json(archive, "package.json")
         if (pkg["name"], pkg["version"], pkg["license"]) != (pack.FONT_NAME, version, "OFL-1.1"):
             raise ValueError("字体包元数据不匹配。")
@@ -113,6 +117,8 @@ def verify_archives(out, config, font_files, new_fonts):
     version = config["version"]
     installer = out / tgz(PRODUCT, version)
     zip_path = out / (pack.NAME + ".zip")
+    lock = json.loads((pack.HERE / "package-lock.json").read_bytes())
+    audit.audit_package(installer, zip_path, pack.NAME, lock)
     license_text = (ROOT / "LICENSE").read_bytes()
     upstream_notice = "assets/deck-specimens/HUASHU-DESIGN-LICENSE.txt"
     with tarfile.open(installer) as archive, ZipFile(zip_path) as zipped:
@@ -166,6 +172,9 @@ def finish_preparation(ready):
         before, after = changes[name]
         if (ROOT / name).read_bytes() not in (before.encode(), after.encode()):
             raise ValueError(f"{name} 在验证期间有改动。已保留 {ready} 中的候选产物与原始记录。")
+    if audit.snapshot({n: changes[n][1].encode() for n in SOURCES}) != receipt["inputs"]:
+        raise ValueError("准备过程中打包输入已变化，请核对保留的候选目录。")
+    check_files(ready, receipt)
     for name in SOURCES:
         path = ROOT / name
         after = changes[name][1].encode()
@@ -176,7 +185,7 @@ def finish_preparation(ready):
                 shutil.copymode(path, staged)
                 staged.replace(path)
     ready.rename(dest)
-    print(f"已验证 {version}，产物在 {dest}\n确认发布时运行 python3 installer/release.py publish {version}")
+    print(f"已验证 {version}，产物在 {dest}\n请先核对候选并提交推送，等待对应 CI 通过。")
     return version
 
 
@@ -208,14 +217,20 @@ def prepare(level, font_level):
         output = temp / "artifacts"
         print(f"准备 {old} → {version}，字体 {config['fontVersion']}" +
               ("（新包）" if new_fonts else "（复用）"), flush=True)
+        updated = [json.dumps(value, ensure_ascii=False, indent=2) + "\n" for value in (pkg, lock, catalog)] + [notes]
+        inputs = audit.snapshot({n: s.encode() for n, s in zip(SOURCES, updated)})
         pack.build(output, catalog, pkg, include_fonts=new_fonts, lock=lock)
         hashes = verify_archives(output, config, font_files, new_fonts)
         subprocess.run([sys.executable, str(pack.HERE / "check.py"), str(output / tgz(PRODUCT, version)),
                         "--previous", str(previous)], check=True, env={**os.environ, "PYTHONOPTIMIZE": "0"})
+        sha256 = {name: pack.digest(output / name) for name in hashes}
+        (output / "SHA256SUMS").write_text(sums(sha256), encoding="utf-8", newline="\n")
         receipt = {"version": version, "previous": old, "fontVersion": config["fontVersion"],
+                   "inputs": inputs, "sha256": sha256, "checks": ["archives", "lifecycle", "upgrade", "rollback"],
+                   "base": git("rev-parse", "HEAD"), "python": sys.version.split()[0],
+                   "node": tool_version("node"), "npm": tool_version("npm"),
                    "previousFont": old_font, "newFonts": new_fonts, "files": hashes}
         pack.write(output / "release.json", receipt)
-        updated = [json.dumps(value, ensure_ascii=False, indent=2) + "\n" for value in (pkg, lock, catalog)] + [notes]
         pack.write(output / "source-updates.json", {n: [original[n], s] for n, s in zip(SOURCES, updated)})
         output.rename(ready)
     return finish_preparation(ready)
@@ -232,126 +247,215 @@ def remote_hash(info, version):
     return info["versions"][version]["dist"]["integrity"]
 
 
-def smoke_registry(previous, version):
-    with TemporaryDirectory() as tmp:
-        root = Path(tmp)
-        project = root / "project"
-        project.mkdir()
-        env = {**os.environ, "WORKPILL_HOME": str(root / "store")}
-        for command, target in [("add", previous), ("update", version)]:
-            args = [shutil.which("npm") or "npm", "exec", "--yes", "--registry", REGISTRY,
-                    "--cache", str(root / "npm-cache"), "--package", f"{PRODUCT}@{target}", "--",
-                    "workpill-skills", command, pack.NAME, "--agent", "pi", "--project", "--json"]
-            result = subprocess.run(args, cwd=project, env=env, check=True, stdout=subprocess.PIPE)
-            row, = json.loads(result.stdout)
-            installed = json.loads((Path(row["path"]) / "workpill-release.json").read_bytes())
-            if row["version"] != target or installed["version"] != target:
-                raise ValueError(f"npm 实装版本与 {target} 不一致。")
+def tool_version(name):
+    return subprocess.check_output([shutil.which(name) or name, "--version"], text=True).strip()
 
 
-def publish(version):
+def git(*args):
+    return subprocess.check_output(["git", *args], cwd=ROOT, text=True).strip()
+
+
+def sums(digests):
+    return "".join(f"{value}  {name}\n" for name, value in sorted(digests.items()))
+
+
+def packages(receipt):
+    if receipt["newFonts"]:
+        yield pack.FONT_NAME, receipt["fontVersion"], receipt["previousFont"]
+    yield PRODUCT, receipt["version"], receipt["previous"]
+
+
+def check_files(folder, receipt):
+    required = {tgz(name, target) for name, target, _ in packages(receipt)} | {pack.NAME + ".zip"}
+    if required != set(receipt["files"]) or required != set(receipt["sha256"]):
+        raise ValueError("交付清单不完整")
+    for filename in required:
+        path = folder / filename
+        if (path.is_symlink() or pack.digest(path) != receipt["sha256"][filename]
+                or (filename.endswith(".tgz") and integrity(path) != receipt["files"][filename])):
+            raise ValueError(f"已验收文件发生变化 {filename}")
+    if (folder / "SHA256SUMS").read_text() != sums(receipt["sha256"]):
+        raise ValueError("校验清单已变化")
+
+
+def candidate(version):
     numbers(version)
     folder = DIST / f"v{version}"
-    if not (folder / "release.json").is_file():
-        raise ValueError(f"缺少已验证的发布清单 {folder / 'release.json'}")
-    release = json.loads((folder / "release.json").read_bytes())
-    if release["version"] != version:
-        raise ValueError("发布清单的版本不一致。")
-    font = release["fontVersion"]
-    numbers(font)
-    packages = [(PRODUCT, version)]
-    if release["newFonts"]:
-        packages.insert(0, (pack.FONT_NAME, font))
-    zip_name = pack.NAME + ".zip"
-    hashes = release["files"]
-    artifacts = {name: folder / tgz(name, target) for name, target in packages}
-    if pack.digest(folder / zip_name) != hashes[zip_name]:
-        raise ValueError("WorkBuddy ZIP 的摘要已改变。")
-    for name, target in packages:
-        file = artifacts[name]
-        if integrity(file) != hashes[file.name]:
-            raise ValueError(f"已验证的产物发生变化 {file}")
-    print("将发布到 " + REGISTRY + " 并更新 latest：" +
-          "、".join(f"{name}@{target}" for name, target in packages), flush=True)
-    if not release["newFonts"]:
-        print(f"复用字体 {font}。若该字体尚未上线，将先补发先前已验证的字体包。")
-    if not sys.stdin.isatty() or input(f"输入完整版本号 {version} 确认，直接回车取消：").strip() != version:
-        print("已取消，产物保留。")
+    receipt = json.loads((folder / "release.json").read_bytes())
+    if receipt["version"] != version:
+        raise ValueError("发布清单版本不符")
+    for field in ("previous", "fontVersion", "previousFont"):
+        numbers(receipt[field])
+    check_files(folder, receipt)
+    # A fix to the smoke runner can be revalidated against the exact same bytes.
+    current = audit.snapshot()
+    changed = {n for n in current.keys() | receipt["inputs"].keys()
+               if current.get(n) != receipt["inputs"].get(n)}
+    if changed - {"installer/smoke.py", "installer/release.py"}:
+        raise ValueError("构建输入与已验收源码不一致")
+    receipt["validationTools"] = {n: current[n] for n in changed}
+    return folder, receipt
+
+
+def github(path):
+    return json.loads(subprocess.check_output([
+        "curl", "-q", "-fsS", "--max-time", "30",
+        "https://api.github.com/repos/Kw1013gg/workpill-ppt/" + path]))
+
+
+def verified_commit(receipt):
+    sha = git("rev-parse", "HEAD")
+    if git("diff", "--name-only", "HEAD", "--", *audit.PRODUCT_FILES, *audit.BUILD_FILES):
+        raise ValueError("打包输入与 HEAD 不一致")
+    tree = set(git("ls-tree", "-r", "--name-only", "-z", "HEAD", "--", *audit.PRODUCT_FILES,
+                   *audit.BUILD_FILES).strip("\0").split("\0"))
+    if tree != set(receipt["inputs"]):
+        raise ValueError("提交中缺少发布输入，或文件范围已改变")
+    if github("commits/main")["sha"] != sha:
+        raise ValueError("远端 main 与本地 HEAD 不一致")
+    runs = github(f"actions/workflows/ci.yml/runs?event=push&branch=main&head_sha={sha}")["workflow_runs"]
+    if not runs or runs[0]["head_sha"] != sha or runs[0]["conclusion"] != "success":
+        raise ValueError(f"等待 {sha} 对应的 push CI 通过")
+    return sha
+
+
+def remote_state(name, target, previous, digest):
+    info = registry(name)
+    stable = info["dist-tags"].get("latest")
+    if stable not in (previous, target):
+        raise ValueError(f"{name} 的 latest 已变为 {stable}，请核对发布顺序")
+    actual = remote_hash(info, target)
+    if actual is not None and actual != digest:
+        raise ValueError(f"{name}@{target} 已被其他内容占用")
+    if info["dist-tags"].get("next") not in (None, previous, target):
+        raise ValueError(f"{name} 的 next 已指向其他候选，请先核对")
+    return actual, info["dist-tags"]
+
+
+def confirm(action, version):
+    if not sys.stdin.isatty() or input(f"{action}，输入 {version} 确认，回车取消：").strip() != version:
+        raise ValueError("已取消，未执行本阶段写入")
+
+
+def verify_download(path, tag):
+    # The maintainer's independent checker uses anonymous HTTPS and the exact registry URL.
+    checker = Path.home() / ".codex/skills/open-source-skill-release/scripts/verify_npm.py"
+    if not checker.is_file():
+        raise ValueError("维护端缺少 open-source-skill-release/scripts/verify_npm.py")
+    subprocess.run([sys.executable, str(checker), str(path), "--tag", tag], check=True)
+
+
+def record(path, data):
+    with TemporaryDirectory(dir=path.parent) as tmp:
+        staged = Path(tmp) / path.name
+        pack.write(staged, data)
+        staged.replace(path)
+
+
+def local_test(version):
+    folder, r = candidate(version)
+    filename = tgz(pack.FONT_NAME, r["fontVersion"])
+    fonts = folder / filename if r["newFonts"] else DIST / ("v" + r["fontVersion"]) / filename
+    if not fonts.is_file():
+        fonts = next(DIST.glob(f"v*/{filename}"), None)
+    if fonts:
+        check_font_archive(fonts, r["fontVersion"], pack.font_inventory(json.loads((pack.HERE / "catalog.json").read_bytes())[pack.NAME]))
+    smoke.exercise(version, local=folder / tgz(PRODUCT, version), fonts=fonts)
+    check_files(folder, r)
+    if candidate(version)[1]["validationTools"] != r["validationTools"]:
+        raise ValueError("验收脚本在检查期间发生变化")
+    record(folder / "local.json", {"sha256": r["sha256"], "validationTools": r["validationTools"],
+                                   "checks": ["npx", "editable-pptx", "embedded-fonts"]})
+
+
+def publish(version, action):
+    folder, r = candidate(version)
+    local = json.loads((folder / "local.json").read_bytes())
+    if local["sha256"] != r["sha256"] or local.get("validationTools", {}) != r["validationTools"]:
+        raise ValueError("需要先验证同一候选的本地安装与 PPT 导出")
+    sha = verified_commit(r)
+    evidence = {"commit": sha, "sha256": r["sha256"]}
+    binding = folder / "commit.json"
+    if binding.exists() and json.loads(binding.read_bytes()) != evidence:
+        raise ValueError("候选已绑定另一提交，请核查")
+    record(binding, evidence)
+    if not r["newFonts"] and not remote_hash(registry(pack.FONT_NAME), r["fontVersion"]):
+        raise ValueError("所需字体版本未上线，请单独核查，未自动补发")
+
+    def state(name, target, previous):
+        return remote_state(name, target, previous, r["files"][tgz(name, target)])
+
+    items = list(packages(r))
+    for item in items:
+        state(*item)
+    if action == "next":
+        confirm("公开发布至 npm next，保留 latest", version)
+        for name, target, previous in items:
+            path = folder / tgz(name, target)
+            actual, tags = state(name, target, previous)
+            if actual is None:
+                args = ("publish", str(path), "--registry", REGISTRY, "--access", "public",
+                        "--tag", "next", "--ignore-scripts")
+                npm(*args, "--dry-run")
+                check_files(folder, r)
+                npm(*args)
+            elif tags.get("next") != target:
+                raise ValueError("同版已存在但 next 不匹配，请核对标签，未重复发布")
+            actual, tags = state(name, target, previous)
+            if not actual or tags.get("next") != target:
+                raise ValueError("请等待 npm 同步后复核 next")
+        print("已公开候选，请运行 verify-next。")
         return
-    if not release["newFonts"] and not remote_hash(registry(pack.FONT_NAME), font):
-        filename = tgz(pack.FONT_NAME, font)
-        installer = artifacts[PRODUCT]
-        with tarfile.open(installer) as archive:
-            config = archive_json(archive, "catalog.json")[pack.NAME]
-        files = previous_fonts(installer, config)
-        for candidate in sorted(DIST.glob(f"v*/{filename}")):
-            saved = json.loads((candidate.parent / "release.json").read_bytes())
-            checksum = integrity(candidate)
-            if saved["files"].get(filename) == checksum:
-                check_font_archive(candidate, font, files)
-                artifacts[pack.FONT_NAME] = candidate
-                hashes[filename] = checksum
-                packages.insert(0, (pack.FONT_NAME, font))
-                break
-        else:
-            raise ValueError(f"npm 缺少 {filename}，请恢复保存该字体包和 release.json 的版本目录。")
-    # Check both packages before the first mutation, including retries of partial publication.
-    stable = {}
-    def check_remote(name, target):
-        info = registry(name)
-        latest = info["dist-tags"].get("latest")
-        actual = remote_hash(info, target)
-        if not latest or numbers(latest) > numbers(target):
-            raise ValueError(f"{name} 当前 latest 为 {latest}，请核对发布顺序。")
-        if latest not in (stable.setdefault(name, latest), target):
-            raise ValueError(f"{name} 的 latest 在发布期间改变，请重新核对。")
-        if actual is not None and actual != hashes[tgz(name, target)]:
-            raise ValueError(f"{name}@{target} 已被其他内容占用。")
-        return actual, latest
-    for item in packages:
-        check_remote(*item)
-    for name, target in packages:
-        actual, latest = check_remote(name, target)
-        if actual is None:
-            if integrity(artifacts[name]) != hashes[tgz(name, target)]:
-                raise ValueError(f"发布前发现产物摘要改变 {artifacts[name]}")
-            npm("publish", str(artifacts[name]), "--registry", REGISTRY, "--access", "public",
-                "--tag", "candidate", "--ignore-scripts")
-            actual, latest = check_remote(name, target)
-        if actual != hashes[tgz(name, target)]:
-            raise ValueError(f"npm 尚未返回 {name}@{target} 的匹配摘要，可重试同一条发布命令。")
-        if latest != target:
-            if name == PRODUCT:
-                smoke_registry(latest, target)
-                check_remote(name, target)
-            npm("dist-tag", "add", f"{name}@{target}", "latest", "--registry", REGISTRY)
-            if check_remote(name, target)[1] != target:
-                raise ValueError(f"请重试并核对 {name} 的 latest。")
-    print(f"npm 已确认 {PRODUCT}@{version}，latest 与本次产物一致。")
+    if action == "promote":
+        if json.loads((folder / "verify-next.json").read_bytes()) != evidence:
+            raise ValueError("请先完成同一提交的 next 验证")
+        confirm("确认候选验收完成，将同一版本设为 latest", version)
+        for name, target, previous in items:
+            actual, tags = state(name, target, previous)
+            if not actual or tags.get("next") != target:
+                raise ValueError("next 已改变，停止切换")
+            if tags.get("latest") != target:
+                npm("dist-tag", "add", f"{name}@{target}", "latest", "--registry", REGISTRY)
+                if state(name, target, previous)[1].get("latest") != target:
+                    raise ValueError("请等待 npm 同步后复核 latest")
+        print("已切换，请运行 verify-latest。")
+        return
+    tag = {"verify-next": "next", "verify-latest": "latest"}[action]
+    for name, target, previous in items:
+        verify_download(folder / tgz(name, target), tag)
+    smoke.exercise(version, tag="next" if tag == "next" else None)
+    if tag == "next":
+        smoke.exercise(version, tag="next", previous=r["previous"], core=False)
+    for item in items:
+        if state(*item)[1].get(tag) != item[1]:
+            raise ValueError(f"安装期间 {tag} 发生变化")
+    check_files(folder, r)
+    record(folder / (action + ".json"), evidence)
+    print(f"{tag} 验证完成，提交 {sha}")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="action")
     for level in LEVELS:
-        sub = commands.add_parser(level, help=f"准备 {level} 版本")
-        sub.add_argument("--fonts", choices=LEVELS, help="显式指定独立字体包的升级幅度")
-    commands.add_parser("publish", help="确认并发布已验证版本").add_argument("version")
+        commands.add_parser(level, help=f"只在本地准备 {level}").add_argument("--fonts", choices=LEVELS)
+    for action in ("local", "next", "verify-next", "promote", "verify-latest"):
+        commands.add_parser(action).add_argument("version")
     args = parser.parse_args()
-    action = args.action
-    if action is None:
+    if args.action is None:
         if not sys.stdin.isatty():
+            parser.error("请选择 patch、minor、major 或指定验证阶段")
+        args.action = input("仅准备本地版本（patch / minor / major）：").strip()
+        if args.action not in LEVELS:
             parser.error("请选择 patch、minor 或 major")
-        action = input("选择升级幅度（patch / minor / major）：").strip()
-        if action not in LEVELS:
-            parser.error("请选择 patch、minor 或 major")
+        args.fonts = None
     with release_lock():
-        if action == "publish":
-            publish(args.version)
+        if args.action in LEVELS:
+            prepare(args.action, args.fonts)
+        elif args.action == "local":
+            local_test(args.version)
         else:
-            version = prepare(action, getattr(args, "fonts", None))
-            if sys.stdin.isatty():
-                publish(version)
+            publish(args.version, args.action)
 
 
 if __name__ == "__main__":

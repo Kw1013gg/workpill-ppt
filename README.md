@@ -1,54 +1,130 @@
-# 打工药丸 Skills
+# Workpill PPT · 打工药丸
 
-复制下面这句，发给你正在使用的 Agent 即可安装。
+Workpill PPT 是一个帮你做中文 PPT 的 Skill，装在 Codex、Claude Code 等工具里就能用。你可以给它一个题目，也可以把旧稿和客户的模板一起发过去，让它照着改。
 
-> 帮我安装这个 skill：`npx -y @workpill/skills add workpill-ppt`
+**先看两页，再决定整份 PPT 怎么排。**
 
-自己安装也可以在终端运行同一条命令。安装器需要带 npm 的 Node.js 22.20 或更高版本。
+比如你要做季度汇报，它会用同一份材料，把封面和销量对比页各排出三种样子，放在一起给你挑。喜欢 B 的封面、A 的数据页？在对话里告诉它，剩下的页就按你选的样子做。
 
-## 给执行安装的 Agent
+开会前临时要换个数字，直接用 PowerPoint 打开做好的 PPTX 就能改。
 
-用户希望在当前 Agent 中使用 Workpill PPT。可以执行终端命令时，请运行 `npx -y @workpill/skills add workpill-ppt`。默认安装给本宿主、跨项目使用。用户已指定目标或项目范围时使用对应参数。非交互环境提示无法识别宿主时，用自己的目标名追加 `--agent` 重跑；当前宿主确实无法判断时再问用户。已有开发版或本地改动时保留并告诉用户。
+[看看 83 个排版例子](https://github.com/Kw1013gg/workpill-ppt/blob/main/references/specimens.md)
 
-安装完成后，报告目标、实际位置及第一次调用方法。客户端需要导入或授权时，请给出具体文件和操作。无法执行终端命令时，把命令交给用户在本机终端运行。
+## 怎么装
 
-## 本地使用
+用 Codex、Claude Code 这类能跑命令的工具，直接把下面这句话发过去就行。
 
-| 目标 | 安装参数 | 用户入口 |
+> 帮我装一下 Workpill PPT。请运行 `npx -y @workpill/skills add workpill-ppt`。装好后告诉我怎么用。
+
+也可以自己装。打开电脑上的终端，粘贴这行，按回车。
+
+```sh
+npx -y @workpill/skills add workpill-ppt
+```
+
+安装需要 Node.js 22.20 或更高版本和 npm。如果终端问你装到哪里，选平时用的工具就好，可以多选。
+
+看到「入口已安装」和安装路径，就可以开个新对话试试了。
+
+**WorkBuddy 桌面版还要手动导入。** 看到「待客户端导入」后，打开 WorkBuddy，点「技能 → 添加技能 → 上传技能」，选刚才生成的 ZIP 文件。
+
+## 第一次用，试试做个季度汇报
+
+把这段话发到新对话里就能试。里面的数字是编的，你可以换成自己的。
+
+> 用 Workpill PPT 帮我做一份 6 页的季度汇报，给门店经理看。上季度卖了 800 杯咖啡，这季度卖了 1,200 杯，其中 300 杯是外卖。先给我看封面和销量对比页，其他页等我选好再做。
+
+点开预览，三组样稿都能放大看。看完可以这样回。
+
+> 封面用 B，把照片去掉，标题再大一点。销量那页用 A，帮我标出比上季度多卖了 400 杯。
+
+如果只是改旧稿里的几行字，直接把文件发过去，说清楚改哪一页就行。
+
+> 把第 4 页的「预计 6 月上线」改成「7 月 10 日上线」，其他地方别动。
+
+做完后，你可以在预览里翻页，下载 PPTX 和 PDF。只想拿到 PPTX，提前说一声就好。聊天窗口打不开预览的话，把它给你的本机链接复制到这台电脑的浏览器里。
+
+## 没装上，或者装完用不了？
+
+**看到「未识别当前宿主」怎么办？** 安装器没认出你用的是哪个工具。把工具名加到安装命令末尾，比如装到 Codex 就这么写。
+
+```sh
+npx -y @workpill/skills add workpill-ppt --agent codex
+```
+
+| 你用的工具 | 加在命令末尾的参数 | 装好后怎么用 |
 | --- | --- | --- |
-| Codex、Pi、Grok Build | `--agent codex,pi,grok` | 三者共用标准技能目录 |
-| Claude Code | `--agent claude-code` | 新会话输入 `/workpill-ppt` |
-| Google Antigravity | `--agent antigravity` | 项目用标准目录，个人目录按宿主配置定位 |
-| WorkBuddy 桌面版 | `--agent workbuddy` | 个人安装生成 ZIP，再到「技能 → 添加技能 → 上传技能」选择该文件 |
-| WorkBuddy 代码项目 / Code CLI | `--agent workbuddy --project` / `--agent codebuddy` | 使用 .codebuddy 技能目录 |
+| Codex | `--agent codex` | 在新对话里输入 `$workpill-ppt` |
+| Claude Code | `--agent claude-code` | 在新对话里输入 `/workpill-ppt` |
+| Pi | `--agent pi` | 输入 `/skill:workpill-ppt` |
+| Grok Build | `--agent grok` | 在对话里说「用 Workpill PPT 做一份汇报」 |
+| Google Antigravity | `--agent antigravity` | 在对话里点名 Workpill PPT |
+| WorkBuddy 桌面版 | `--agent workbuddy` | 在「技能」里上传 ZIP |
+| WorkBuddy 代码项目 | `--agent workbuddy --project` | 在当前项目里使用 |
+| Code CLI | `--agent codebuddy` | 在 Code CLI 里使用 |
 
-终端支持多选。非交互环境仅在识别到宿主或明确提供目标时安装。在共享目录中安装一次，其他读取同一目录的 Agent 也能看见。加 `--project` 安装到当前项目，仅供本机使用；团队成员在自己的机器执行安装命令即可。安装器使用用户目录的持久化内容，不依赖 npx 临时缓存。原生 Windows 使用目录联接。安装器卸载共享入口时，在仍有其他登记目标的情况下保留该入口。
+默认装一次，换个项目也能用。只想给当前项目装，就在项目文件夹里运行命令，末尾加上 `--project`。同事要用的话，在自己的电脑上再装一次。
+
+**装好了，第一次做 PPT 怎么还在下载？** 字体和导出用的浏览器比较大，第一次用到才会下载。请允许你用的工具运行脚本、联网下载缺少的文件。
+
+想知道还缺什么，在终端运行这条命令。
 
 ```sh
-npx -y @workpill/skills list
 npx -y @workpill/skills doctor workpill-ppt
-npx -y @workpill/skills@latest update workpill-ppt
-npx -y @workpill/skills remove workpill-ppt --agent pi
 ```
 
-输出支持 `--json`。在当前范围执行 update 会更新已经登记的入口，首次安装和升级都会保留同名开发目录和修改过的文件。WorkBuddy 导入参与桌面客户端自己的启停、升级与卸载流程。
-
-## 开始制作
-
-在新对话中说「用 Workpill PPT 做一份季度汇报，先给我看三个方向」。技能会先出代表页，按你的选择继续制作。制作端使用 Python 3.10+（或可提供 Python 的 uv）、Node 和 Playwright；字体、缺少的 Python 库、Node 库及无头浏览器在首次用到时准备。可以从技能目录执行 `node scripts/workpill.mjs prepare` 提前准备，`node scripts/workpill.mjs doctor` 检查。Linux 还需系统具备 Chromium 所需的运行库。无内置浏览器的宿主可将本机预览链接交给用户。
-
-安装和导入包只含技能、参考库和制作脚本。13 个静态字体另以 `@workpill/ppt-fonts` 发布，按版本和 SHA-256 校验，在同一用户下共享。导入的技能需允许脚本运行和首次下载依赖。宿主工具授权仍由使用者管理。
-
-## 构建与发布
-
-在源码仓库根目录运行下面的命令，选择 `patch`、`minor` 或 `major`。脚本统一升版、打包并实测从上一版升级。验证通过后，输入完整版本号确认发布到 npm，或按回车保留本地产物。
+如果看到「待准备」，让帮你安装的工具在 Workpill PPT 安装目录里依次运行下面两行。
 
 ```sh
-python3 installer/release.py
+node scripts/workpill.mjs prepare
+node scripts/workpill.mjs doctor
 ```
 
-Workpill PPT 与安装器共用产品版本号，字体包独立升版。已验证的产物保存在 `dist/vX.Y.Z/`。源码仓库的 `RELEASE.md` 说明发布、重试与回退步骤，`CHANGELOG.md` 记录各版变化。
+制作 PPT 需要 Python 3.10 或更高版本，也可以用 uv 安装 Python。导出时会用到 Node.js 和 Playwright。用 Linux 的话，系统还得装好 Chromium 需要的运行库。
 
-## 许可证
+## 怎么更新和卸载
 
-打工药丸原创代码、Skill 文本和 P01–P63 灰色版式使用 [MIT 许可证](LICENSE)。演示外壳、概览页、S01–S20 样张及其总览图，以及 HTML 转 PPTX 转换器的上游实现，来自花叔的 [huashu-design](https://github.com/alchaincyf/huashu-design)。Skill 和 WorkBuddy ZIP 随附上游的完整 [MIT 许可证](https://github.com/alchaincyf/huashu-design/blob/master/LICENSE)。字体和其他第三方依赖保留各自的许可证与署名。
+| 想做什么 | 在终端运行 |
+| --- | --- |
+| 看装在哪儿、现在用的是哪一版 | `npx -y @workpill/skills list` |
+| 更新到最新版 | `npx -y @workpill/skills@latest update workpill-ppt` |
+| 只卸载 Pi 里的 Workpill PPT | `npx -y @workpill/skills remove workpill-ppt --agent pi` |
+| 退回 0.1.0 版 | `npx -y @workpill/skills@0.1.0 update workpill-ppt` |
+
+如果当初只装在某个项目里，更新或卸载时也要回到那个项目，在命令末尾加上 `--project`。WorkBuddy 桌面版更新后要重新导入 ZIP，停用和卸载都在客户端里操作。
+
+Codex、Pi 和 Grok Build 共用一个技能目录。比如你给 Codex 和 Pi 都装了，单独卸载 Pi 后，Pi 里可能还看得到它。为了让 Codex 继续用，安装器会保留那份文件。卸载不会删掉你做好的 PPT。
+
+**换版本前，先把项目文件夹整个备份一份。** 原稿、图片、样稿和你选过的方案放在一起，以后接着改更方便。要退回旧版，先确认旧版能打开现在的项目。
+
+看到「保留本地改动」，先把自己改过的技能文件另存一份。找不到安装记录，或者有几份同名文件分不清时，先别删，保留原目录再排查。
+
+<details>
+<summary>想知道文件都放在哪儿？</summary>
+
+技能相关的文件默认放在 `~/.workpill/` 目录下。安装记录在 `installs.json`，技能文件在 `content/`，下载的依赖和字体缓存在 `runtime/`，WorkBuddy 导入包在 `imports/`。如果你改过 `WORKPILL_HOME`，更新和卸载时也要用同一个目录。
+
+安装器会把技能文件留在本机，清理 npx 的临时缓存不会把它删掉。在 Windows 上，安装器通过目录联接让不同工具共用技能文件。13 个字体文件单独放在 `@workpill/ppt-fonts` 包里，同一用户可以共用。下载时会核对版本和每个文件的 SHA-256。
+
+</details>
+
+<details>
+<summary>给帮忙安装的 Agent</summary>
+
+请在当前工具里运行 `npx -y @workpill/skills add workpill-ppt`。用户指定了工具或项目范围，就按用户的要求装。无法识别当前工具时，按上表加上 `--agent` 重试，确实判断不了再问用户。多个工具可以写成 `--agent codex,pi,grok`。需要读取命令结果时可加 `--json`。
+
+保留已有的开发版和用户自己改过的文件。装完告诉用户装到了哪里、第一句怎么说。还需要导入 ZIP 或授权时，写清楚选哪个文件、在哪儿操作。如果你没法执行命令，就把完整命令发给用户。
+
+</details>
+
+## 反馈和贡献
+
+遇到问题，可以[提个 Issue](https://github.com/Kw1013gg/workpill-ppt/issues)，写上你用的系统、工具和报错信息。发之前记得遮住账号和客户资料。发现安全问题，请看[安全反馈说明](https://github.com/Kw1013gg/workpill-ppt/blob/main/SECURITY.md)。
+
+[更新记录](https://github.com/Kw1013gg/workpill-ppt/blob/main/CHANGELOG.md) · [参与贡献](https://github.com/Kw1013gg/workpill-ppt/blob/main/CONTRIBUTING.md) · [发布说明](https://github.com/Kw1013gg/workpill-ppt/blob/main/RELEASE.md)
+
+## 许可和致谢
+
+打工药丸原创的代码、Skill 文本和 P01–P63 灰色版式采用 [MIT 许可证](https://github.com/Kw1013gg/workpill-ppt/blob/main/LICENSE)。
+
+演示外壳、概览页、S01–S20 样张及总览图来自花叔的 [huashu-design](https://github.com/alchaincyf/huashu-design)。HTML 转 PPTX 的转换器也在他的代码上做了调整。Skill 和 WorkBuddy ZIP 里都附有[上游 MIT 许可证全文](https://github.com/alchaincyf/huashu-design/blob/master/LICENSE)。字体和其他第三方依赖沿用各自的许可证和署名。
